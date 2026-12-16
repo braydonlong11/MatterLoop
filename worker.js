@@ -21,6 +21,8 @@ const KNOWN_BRANDS = [
 const EXCLUDED_WORDS = [
   "power strip", "charging cable", "usb cable", "wall charger", "car charger",
   "phone case", "screen protector", "extension cord", "gift card",
+  "charging station", "wireless charger", "magnetic charger", "lifetime license",
+  "photo book", "fill light", "replacement band", "watch band",
 ];
 const SMART_HOME_WORDS = [
   "matter", "thread", "smart plug", "smart bulb", "smart light", "smart lock",
@@ -72,7 +74,11 @@ function parseFeed(xml, fallbackCategory) {
 function relevant(deal) {
   const haystack = `${deal.title} ${deal.feedCategory || ""}`.toLowerCase();
   if (EXCLUDED_WORDS.some((word) => haystack.includes(word))) return false;
-  if (!KNOWN_BRANDS.some((brand) => haystack.includes(brand))) return false;
+  const hasKnownBrand = KNOWN_BRANDS.some((brand) => {
+    const escaped = brand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`).test(haystack);
+  });
+  if (!hasKnownBrand) return false;
   if (SMART_HOME_WORDS.some((word) => haystack.includes(word))) deal.category = "Smart home";
   else if (haystack.includes("apple") || /airpods|iphone|ipad|macbook|apple watch|homepod|airtag/.test(haystack)) deal.category = "Apple";
   else deal.category = "Tech";
