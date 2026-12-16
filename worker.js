@@ -127,7 +127,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/deals") {
       const cache = caches.default;
-      const cacheKey = new Request(new URL("/api/deals", url.origin), request);
+      const cacheKey = new Request(new URL("/api/deals?filter=v2", url.origin), request);
       const cached = await cache.match(cacheKey);
       if (cached) return cached;
       try {
