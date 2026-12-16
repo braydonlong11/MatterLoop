@@ -827,6 +827,13 @@ details.steps ol{margin:8px 0;padding-left:24px;color:var(--muted)}
 details.steps li{margin:7px 0}
 .deal-price{font-weight:700;color:var(--ink)!important;margin-top:16px}
 .deal-card .btn{margin-top:14px}
+.deal-card h3 a{color:inherit;text-decoration:none}
+.deal-card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.deal-card a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.deal-status{color:var(--muted);font-size:.9375rem}
+.deal-status .sample-note{color:var(--warn)}
+.deal-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:36px 24px}
+.deal-empty strong{color:var(--ink);display:block;font-size:1.0625rem;margin-bottom:4px}
 .hidden{display:none!important}
 
 /* About / roadmap / form */
@@ -1197,9 +1204,9 @@ footer{margin-top:0;
   <!-- 5 · Deals -->
   <section aria-labelledby="hl-deals-h">
     <div class="sec-head"><div>
-      <p class="kicker">Deals · refreshed weekly</p><h2 id="hl-deals-h">Deals worth a look</h2>
-    </div><button class="btn ghost small" type="button" data-goto="deals">See this week&rsquo;s deals</button></div>
-    <p class="sec-sub" style="margin-top:8px"><span class="sample-note">Sample slots — no live prices are shown or invented.</span></p>
+      <p class="kicker">Deals · updated daily</p><h2 id="hl-deals-h">Deals worth a look</h2>
+    </div><button class="btn ghost small" type="button" data-goto="deals">See today&rsquo;s deals</button></div>
+    <p class="sec-sub deal-status" id="deal-preview-status" style="margin-top:8px" aria-live="polite">Loading today&rsquo;s deals&hellip;</p>
     <div class="grid c3" id="deal-preview"></div>
   </section>
 
@@ -1345,9 +1352,9 @@ footer{margin-top:0;
   </section>
 <section>
     <p class="kicker">Deals</p>
-    <div class="sec-head"><h2>Apple deal slots</h2>
+    <div class="sec-head"><h2>Apple deals</h2>
     <button class="btn ghost small" type="button" data-goto="deals">All deals</button></div>
-    <p class="sec-sub" style="margin-top:8px"><span class="sample-note">Sample slots — no live prices are shown or invented.</span></p>
+    <p class="sec-sub deal-status" id="apple-deals-status" style="margin-top:8px" aria-live="polite">Loading today&rsquo;s deals&hellip;</p>
     <div class="grid c2" id="apple-deals"></div>
   </section>
   <div class="back-row"><button class="btn ghost small" type="button" data-goto="overview">&larr; Back to Overview</button></div>
@@ -1478,22 +1485,22 @@ footer{margin-top:0;
 <div class="page" data-page="deals">
   <div class="page-head">
     <p class="kicker" style="color:var(--topic-deals)">Deals</p>
-    <h2>Honest deals, checked by hand</h2>
-    <p class="lede">One curated page a week: real discounts on gear worth owning, with compatibility notes for Matter and Thread picks.</p>
+    <h2>Today&rsquo;s deals, updated automatically</h2>
+    <p class="lede">All of today&rsquo;s tech deals from brands you know — Apple, smart home, and more — pulled in automatically each day and linked straight to the retailer. No random generic chargers or no-name accessories.</p>
   </div>
   <section id="deals">
-    <p class="kicker">Start here · Deals, refreshed weekly</p>
-    <div class="sec-head"><h2>This week&rsquo;s curated deals</h2></div>
-    <p class="sec-sub">One honest page a week beats a flood of &ldquo;sales.&rdquo; Every pick gets checked by hand, says why it&rsquo;s worth it, and links to the retailer for the current price. <span class="sample-note">Sample slots below — no live prices are shown or invented.</span></p>
+    <p class="kicker">Start here · Deals, updated daily</p>
+    <div class="sec-head"><h2>Today&rsquo;s tech deals</h2></div>
+    <p class="sec-sub deal-status" id="deal-status" aria-live="polite">Loading today&rsquo;s deals&hellip;</p>
     <div class="filters" id="deal-filters"></div>
     <div class="grid c3" id="deal-grid"></div>
     <div class="feed-foot" id="deal-feed-foot"></div>
     <div class="card" style="margin-top:16px">
-      <h3 class="serif" style="font-size:1.25rem">How deals will be vetted</h3>
+      <h3 class="serif" style="font-size:1.25rem">How to read these deals</h3>
       <div class="grid c3" style="margin-top:12px">
-        <p style="color:var(--muted)"><strong style="color:var(--ink)">Real discount, checked.</strong> Compare against the usual street price, not an inflated list price — and note the date checked.</p>
-        <p style="color:var(--muted)"><strong style="color:var(--ink)">Worth owning first.</strong> A cheap gadget that fights your ecosystem is not a deal. Matter/Thread picks get compatibility notes.</p>
-        <p style="color:var(--muted)"><strong style="color:var(--ink)">No fake urgency.</strong> If a price ends, the card says so or comes down. Expired deals get removed, not left to bait clicks.</p>
+        <p style="color:var(--muted)"><strong style="color:var(--ink)">Known brands only.</strong> All tech deals are welcome here, but only from recognized brands — generic chargers, cables, and power strips are filtered out. Every card also names its source and when the feed last updated.</p>
+        <p style="color:var(--muted)"><strong style="color:var(--ink)">Prices can change.</strong> A price here is the price when the deal was posted — it can go up, sell out, or end early. Always confirm the final price at the retailer before you buy.</p>
+        <p style="color:var(--muted)"><strong style="color:var(--ink)">No fake urgency.</strong> Deals past their end time are taken down, not left up to bait clicks.</p>
       </div>
     </div>
   </section>
@@ -1508,8 +1515,8 @@ footer{margin-top:0;
 </div></main>
 
 <footer><div class="wrap">
-  <span><strong class="serif" style="color:var(--ink)">Matterloop</strong> — Loop in what matters. Sample content throughout; no live news or prices.</span>
-  <span>Digest Mon · Wed · Fri · Deals weekly</span>
+  <span><strong class="serif" style="color:var(--ink)">Matterloop</strong> — Loop in what matters. Deals refresh daily; prices can change, so confirm at the retailer.</span>
+  <span>Digest Mon · Wed · Fri · Deals daily</span>
   <span class="fine">Matterloop is an independent student publication, not affiliated with any company.</span>
 </div></footer>
 
@@ -2484,48 +2491,270 @@ function renderTpt(){
 renderTptFilters(); renderTpt();
 $("#tpt-preview").innerHTML=TPT.slice(0,3).map(tptCard).join("");
 
-/* ---------- Deals ---------- */
+/* ---------- Deals ----------
+   Live deals come from the same-origin /api/deals endpoint on the
+   official site, which refreshes the feed automatically each day
+   server-side; the client never scrapes third-party deal sites.
+   Response shape: {updatedAt, source, deals:[{title, url, price,
+   retailer, category, publishedAt, expiresAt, source}]}.
+   All tech deals show, but only from known brands: the endpoint
+   filters server-side to recognized brands and excludes generic
+   chargers/cables/power strips, and the client re-checks that rule
+   as a guard. Categories are Apple, Smart home, and Tech.
+   The sample slots below are only a fallback for when that endpoint
+   is unavailable (e.g. this preview) — always labeled as sample,
+   with no prices shown or invented. */
 var DEALS=[
- {kind:"Apple",title:"Sample slot: previous-gen AirPods",blurb:"The classic student pick when a new model pushes the old one down. Card would note model, usual price, and date checked."},
- {kind:"Smart home",title:"Sample slot: Matter-over-Thread smart plug 2-pack",blurb:"The mesh backbone from the starter guide. Card would confirm Thread (not just Wi-Fi) and list compatible controllers."},
- {kind:"Smart home",title:"Sample slot: Thread border router on sale",blurb:"Only featured when it's the right first hub for a named ecosystem — with a link to the checker on the Smart Home page."},
- {kind:"Apple",title:"Sample slot: USB-C fast charger + braided cable",blurb:"Boring, essential, and often genuinely discounted. Card would state wattage and what it can fast-charge."},
- {kind:"Student gear",title:"Sample slot: backpack that survives a school year",blurb:"Editor-tested criteria: laptop sleeve, water resistance, and a warranty that means something."},
- {kind:"Student gear",title:"Sample slot: noise-cancelling headphones for studying",blurb:"Picked for comfort over long sessions and multipoint Bluetooth, not just the biggest discount percentage."}
+ {kind:"Apple",title:"Sample slot: Apple AirPods (previous gen)",blurb:"The classic student pick when a new model pushes the old one down. Card would note model, usual price, and date checked."},
+ {kind:"Smart home",title:"Sample slot: Eve Matter-over-Thread smart plug",blurb:"The mesh backbone from the starter guide, from a known smart-home brand. Card would confirm Thread (not just Wi-Fi) and list compatible controllers."},
+ {kind:"Smart home",title:"Sample slot: Apple HomePod mini as Thread border router",blurb:"Only featured when it's the right first hub for a named ecosystem — with a link to the checker on the Smart Home page."},
+ {kind:"Apple",title:"Sample slot: Apple Watch on sale",blurb:"A known-brand staple that drops in price between generations. Card would note model, size, and GPS vs. cellular."},
+ {kind:"Tech",title:"Sample slot: Sony noise-cancelling headphones",blurb:"Picked for comfort over long study sessions and multipoint Bluetooth, not just the biggest discount percentage."},
+ {kind:"Tech",title:"Sample slot: Logitech wireless mouse",blurb:"The desk upgrade students actually feel every day. Card would note connectivity and battery life."}
 ];
-var dealFilter="All",dealLimit=3;
-function renderDealFilters(){
-  var kinds=["All","Apple","Smart home","Student gear"];
-  $("#deal-filters").innerHTML=kinds.map(function(k){
-    return '<button type="button" class="fchip" data-k="'+k+'" aria-pressed="'+(dealFilter===k)+'">'+k+"</button>"}).join("");
-  $$("#deal-filters .fchip").forEach(function(b){b.addEventListener("click",function(){
-    dealFilter=b.getAttribute("data-k");dealLimit=3;renderDealFilters();renderDeals()})});
+var LIVE_DEALS=null; /* null = feed unavailable (sample fallback); array = live, possibly empty */
+var dealsFeed={loaded:false,updatedAt:null,source:"",expiredHidden:0,genericHidden:0,lastFetch:0,fetching:false};
+var dealFilter="All",dealLimit=12;
+function dealText(v){
+  if(v&&typeof v==="object")v=v.name||v.title||v.label||"";
+  return typeof v==="string"||typeof v==="number"?String(v).trim():"";
 }
-function dealCard(x){
+function parseDealDate(v){
+  if(v===null||v===undefined||v==="")return null;
+  var d=typeof v==="number"?new Date(v<100000000000?v*1000:v):new Date(v);
+  return isNaN(d.getTime())?null:d;
+}
+function fmtDealDateTime(d){
+  try{return d.toLocaleString(undefined,{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return d.toDateString()}
+}
+function fmtDealDate(d){
+  try{return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}catch(e){return d.toDateString()}
+}
+function validDealUrl(v){
+  var u=dealText(v);
+  return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:"";
+}
+function fmtDealPrice(v){
+  if(v&&typeof v==="object"){
+    var amount=v.amount!==undefined?v.amount:v.value;
+    var cur=dealText(v.currency);
+    var base=fmtDealPrice(amount);
+    if(!base)return "";
+    return cur&&cur!=="USD"&&cur!=="$"?cur+" "+base.replace(/^\$/,""):base;
+  }
+  if(typeof v==="number"&&isFinite(v)&&v>0){
+    return "$"+v.toLocaleString(undefined,{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+  }
+  var s=dealText(v);
+  if(!s)return "";
+  return /^\d/.test(s)?"$"+s:s;
+}
+function normalizeDeal(raw,feedSource){
+  if(!raw||typeof raw!=="object")return null;
+  var title=dealText(raw.title),url=validDealUrl(raw.url);
+  if(!title||!url)return null;
+  if(title.length>180)title=title.slice(0,177).trim()+"…";
+  return{title:title,url:url,price:fmtDealPrice(raw.price),
+    retailer:dealText(raw.retailer),category:canonicalDealCategory(raw.category),
+    publishedAt:parseDealDate(raw.publishedAt),expiresAt:parseDealDate(raw.expiresAt),
+    source:dealText(raw.source)||feedSource||""};
+}
+/* One label per shelf, however the feed spells it: Apple, Smart home,
+   Tech (the catch-all for every other tech deal). */
+function canonicalDealCategory(v){
+  var s=dealText(v),k=s.toLowerCase().replace(/[^a-z]+/g," ").trim();
+  if(k==="apple"||k.indexOf("apple ")===0)return "Apple";
+  if(k==="smart home"||k==="smarthome"||k==="matter"||k==="home")return "Smart home";
+  if(!k||k==="tech"||k==="technology"||k==="electronics"||k==="gadgets"
+    ||k==="student gear"||k==="gear"||k==="deals")return "Tech";
+  return s;
+}
+function dealCategory(x){return canonicalDealCategory(x.category||x.kind)}
+/* Known-brands guard, mirroring the server filter: a charger, cable,
+   power strip, or adapter only shows when a recognized brand is
+   named in the title (an Anker charger yes, a random charger no). */
+var KNOWN_BRAND_RE=/\b(apple|samsung|google|sony|bose|lg|dell|hp|lenovo|asus|acer|microsoft|nintendo|logitech|anker|belkin|jbl|beats|sonos|philips|hue|tp-link|kasa|eve|aqara|nanoleaf|nest|ecobee|dyson|canon|nikon|gopro|dji|garmin|fitbit|echo|kindle|airpods|iphone|ipad|macbook|homepod|playstation|xbox|roku|fire tv|chromecast|pixel|galaxy|surface|thinkpad|chromebook|eero|netgear|linksys|ubiquiti|unifi|lutron|schlage|wyze|arlo|roomba|irobot)\b/i;
+var GENERIC_ACCESSORY_RE=/\b(charger|charging cable|usb cable|power strip|surge protector|wall adapter|power adapter|cable|adapter)\b/i;
+function isGenericAccessory(x){
+  return GENERIC_ACCESSORY_RE.test(x.title||"")&&!KNOWN_BRAND_RE.test(x.title||"");
+}
+function isAppleDeal(x){
+  return /apple/i.test(dealCategory(x))
+    ||/\b(apple|airpods|iphone|ipad|macbook|imac|homepod|airtag)\b/i.test(x.title||"");
+}
+function activeDeals(){return LIVE_DEALS!==null?LIVE_DEALS:DEALS}
+function dealStatusHtml(includeExpired){
+  if(!dealsFeed.loaded)return "Loading today&rsquo;s deals&hellip;";
+  if(LIVE_DEALS===null){
+    return '<span class="sample-note">Sample slots</span> — the automatic daily deals feed isn&rsquo;t available here right now, so no live prices are shown or invented. On the official site, all of each day&rsquo;s known-brand tech deals refresh automatically.';
+  }
+  var parts=[];
+  parts.push(dealsFeed.updatedAt?"Updated "+esc(fmtDealDateTime(dealsFeed.updatedAt)):"Updated automatically each day");
+  if(dealsFeed.source)parts.push("via "+esc(dealsFeed.source));
+  parts.push("Known brands only");
+  if(includeExpired&&dealsFeed.expiredHidden>0){
+    parts.push(dealsFeed.expiredHidden+" expired deal"+(dealsFeed.expiredHidden===1?"":"s")+" hidden");
+  }
+  if(includeExpired&&dealsFeed.genericHidden>0){
+    parts.push(dealsFeed.genericHidden+" generic accessor"+(dealsFeed.genericHidden===1?"y":"ies")+" filtered out");
+  }
+  parts.push("Prices can change or sell out — confirm the final price at the retailer.");
+  return parts.join(" · ");
+}
+function renderDealStatuses(){
+  var main=$("#deal-status"),preview=$("#deal-preview-status"),apple=$("#apple-deals-status");
+  if(main)main.innerHTML=dealStatusHtml(true);
+  if(preview)preview.innerHTML=dealStatusHtml(false);
+  if(apple)apple.innerHTML=dealStatusHtml(false);
+}
+function renderDealFilters(){
+  /* The three shelves always show, in this order; any extra category
+     the feed sends follows after them. */
+  var kinds=["All","Apple","Smart home","Tech"];
+  activeDeals().forEach(function(x){
+    var k=dealCategory(x);
+    if(kinds.indexOf(k)===-1)kinds.push(k);
+  });
+  if(kinds.indexOf(dealFilter)===-1)dealFilter="All";
+  $("#deal-filters").innerHTML=dealsFeed.loaded?kinds.map(function(k){
+    return '<button type="button" class="fchip" data-k="'+esc(k)+'" aria-pressed="'+(dealFilter===k)+'">'+esc(k)+"</button>"}).join(""):"";
+  $$("#deal-filters .fchip").forEach(function(b){b.addEventListener("click",function(){
+    dealFilter=b.getAttribute("data-k");dealLimit=12;renderDealFilters();renderDeals()})});
+}
+function sampleDealCard(x){
   return '<article class="card deal-card"><p class="cat" style="color:var(--topic-deals)">'
     +'<span class="dot" style="background:var(--topic-deals)"></span>'+esc(x.kind)+" · Sample slot</p>"
     +"<h3>"+esc(x.title)+"</h3><p>"+esc(x.blurb)+"</p>"
-    +'<p class="deal-price">Price: checked weekly in the real edition</p>'
+    +'<p class="deal-price">Price: shown on the official site&rsquo;s daily feed</p>'
     +'<button type="button" class="btn ghost small deal-btn">Check current price</button>'
     +'<p class="caveat deal-note" aria-live="polite"></p></article>';
 }
+function liveDealCard(x){
+  var now=Date.now(),meta=[];
+  if(x.publishedAt)meta.push("Posted "+fmtDealDate(x.publishedAt));
+  if(x.expiresAt){
+    var soon=x.expiresAt.getTime()-now<24*60*60*1000;
+    meta.push((soon?"Ends soon · ":"Ends ")+fmtDealDateTime(x.expiresAt));
+  }
+  var attribution=[];
+  if(x.retailer)attribution.push("At "+x.retailer);
+  if(x.source&&x.source.toLowerCase()!==x.retailer.toLowerCase())attribution.push("via "+x.source);
+  return '<article class="card deal-card"><p class="cat" style="color:var(--topic-deals)">'
+    +'<span class="dot" style="background:var(--topic-deals)"></span>'+esc(dealCategory(x))+"</p>"
+    +'<h3><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+"</a></h3>"
+    +(meta.length?'<p class="caveat" style="margin-top:0">'+esc(meta.join(" · "))+"</p>":"")
+    +'<p class="deal-price">'+(x.price?esc(x.price):"See price at the retailer")+"</p>"
+    +'<p class="caveat" style="margin-top:6px">Price can change — confirm at the retailer.</p>'
+    +'<a class="btn ghost small" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="See deal: '+esc(x.title)+'">See deal'+(x.retailer?" at "+esc(x.retailer):"")+" &#8599;</a>"
+    +(attribution.length?'<div class="source"><span>'+esc(attribution.join(" · "))+"</span></div>":"")
+    +"</article>";
+}
+function dealCard(x){return LIVE_DEALS!==null?liveDealCard(x):sampleDealCard(x)}
+function dealEmptyCard(head,body){
+  return '<article class="card deal-empty"><strong>'+esc(head)+"</strong>"+esc(body)+"</article>";
+}
 function renderDeals(){
-  var shown=DEALS.filter(function(x){return dealFilter==="All"||x.kind===dealFilter});
-  $("#deal-grid").innerHTML=shown.slice(0,dealLimit).map(dealCard).join("");
+  var grid=$("#deal-grid");
+  if(!dealsFeed.loaded){
+    grid.innerHTML=dealEmptyCard("Loading today’s deals…","One moment — pulling in the latest feed.");
+    feedFoot($("#deal-feed-foot"),0,0,null,"");
+    return;
+  }
+  var shown=activeDeals().filter(function(x){return dealFilter==="All"||dealCategory(x)===dealFilter});
+  if(!shown.length){
+    grid.innerHTML=LIVE_DEALS!==null&&dealsFeed.expiredHidden>0&&dealFilter==="All"
+      ?dealEmptyCard("Today’s deals have ended","Everything in the latest feed is past its end time, so it’s been taken down. New deals arrive automatically each day.")
+      :LIVE_DEALS!==null&&dealsFeed.genericHidden>0&&dealFilter==="All"
+        ?dealEmptyCard("No known-brand deals in today’s feed yet","What arrived was generic accessories, which Matterloop filters out. New deals arrive automatically each day.")
+      :LIVE_DEALS!==null
+        ?dealEmptyCard(dealFilter==="All"?"No deals in today’s feed yet":"No "+dealFilter+" deals today","Check back later — the feed refreshes automatically each day.")
+        :dealEmptyCard("No sample slots in this category","Try another category above.");
+  }else{
+    grid.innerHTML=shown.slice(0,dealLimit).map(dealCard).join("");
+  }
   feedFoot($("#deal-feed-foot"),Math.min(dealLimit,shown.length),shown.length,function(){
-    dealLimit+=3;renderDeals();
-  },"New deals are checked and added each week.");
+    dealLimit+=12;renderDeals();
+  },LIVE_DEALS!==null?"New deals arrive automatically each day.":"Sample slots shown while the automatic feed is unavailable.");
+}
+function renderDealHighlights(){
+  var preview=$("#deal-preview"),apple=$("#apple-deals");
+  if(!dealsFeed.loaded){
+    var loading=dealEmptyCard("Loading today’s deals…","One moment — pulling in the latest feed.");
+    if(preview)preview.innerHTML=loading;
+    if(apple)apple.innerHTML=loading;
+    return;
+  }
+  if(preview){
+    preview.innerHTML=activeDeals().length
+      ?activeDeals().slice(0,3).map(dealCard).join("")
+      :dealEmptyCard("No deals in today’s feed yet","Check back later — the feed refreshes automatically each day.");
+  }
+  if(apple){
+    var appleDeals=activeDeals().filter(isAppleDeal);
+    apple.innerHTML=appleDeals.length
+      ?appleDeals.slice(0,LIVE_DEALS!==null?4:2).map(dealCard).join("")
+      :dealEmptyCard("No Apple deals in today’s feed","Today’s automatic feed has no Apple picks — see All deals for everything else.");
+  }
+}
+function renderAllDeals(){
+  renderDealStatuses();renderDealFilters();renderDeals();renderDealHighlights();
+  if(window.__mlDealsChanged)window.__mlDealsChanged(activeDeals(),LIVE_DEALS!==null);
+}
+function fetchDeals(){
+  if(dealsFeed.fetching||typeof fetch!=="function"){
+    if(typeof fetch!=="function"&&!dealsFeed.loaded){dealsFeed.loaded=true;renderAllDeals()}
+    return;
+  }
+  dealsFeed.fetching=true;dealsFeed.lastFetch=Date.now();
+  var ctrl=null,timer=null;
+  try{ctrl=new AbortController();timer=setTimeout(function(){ctrl.abort()},8000)}catch(e){}
+  fetch("/api/deals",{headers:{"Accept":"application/json"},cache:"no-store",
+    signal:ctrl?ctrl.signal:undefined})
+  .then(function(res){
+    if(!res.ok)throw new Error("deals feed unavailable");
+    return res.json();
+  })
+  .then(function(data){
+    if(!data||!Array.isArray(data.deals))throw new Error("deals feed unavailable");
+    var feedSource=dealText(data.source),now=Date.now(),seen={},expired=0,generic=0,deals=[];
+    data.deals.forEach(function(raw){
+      var deal=normalizeDeal(raw,feedSource);
+      if(!deal||seen[deal.url])return;
+      seen[deal.url]=true;
+      if(isGenericAccessory(deal)){generic++;return}
+      if(deal.expiresAt&&deal.expiresAt.getTime()<=now){expired++;return}
+      deals.push(deal);
+    });
+    /* Keep the feed's own order — the server ranks the day's deals. */
+    LIVE_DEALS=deals;
+    dealsFeed.updatedAt=parseDealDate(data.updatedAt);
+    dealsFeed.source=feedSource;
+    dealsFeed.expiredHidden=expired;
+    dealsFeed.genericHidden=generic;
+    dealsFeed.loaded=true;
+    renderAllDeals();
+  })
+  .catch(function(){
+    /* Endpoint unavailable (e.g. preview): keep the last live feed if
+       we have one, otherwise fall back to the labeled sample slots. */
+    if(!dealsFeed.loaded){dealsFeed.loaded=true;renderAllDeals()}
+  })
+  .then(function(){dealsFeed.fetching=false;if(timer)clearTimeout(timer)});
 }
 document.addEventListener("click",function(e){
   var t=e.target;
   if(t&&t.classList&&t.classList.contains("deal-btn")){
     var note=t.parentNode.querySelector(".deal-note");
-    if(note)note.textContent="Sample slot: this button will link to the retailer so readers always see the live price there.";
+    if(note)note.textContent="Sample slot: on the official site, today’s deals link straight to the retailer so you always see the live price there.";
   }
 });
-renderDealFilters(); renderDeals();
-$("#deal-preview").innerHTML=DEALS.slice(0,3).map(dealCard).join("");
-$("#apple-deals").innerHTML=DEALS.filter(function(x){return x.kind==="Apple"}).map(dealCard).join("");
+renderAllDeals();
+fetchDeals();
+/* A tab left open across the daily refresh picks up the new feed. */
+setInterval(fetchDeals,60*60*1000);
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden&&Date.now()-dealsFeed.lastFetch>60*60*1000)fetchDeals();
+});
 
 /* ---------- Theme toggle: system by default, choice remembered ---------- */
 (function(){
@@ -4332,10 +4561,26 @@ $("#apple-deals").innerHTML=DEALS.filter(function(x){return x.kind==="Apple"}).m
     INDEX.push({title:x.title,section:"Theme Parks · TPT2 "+x.kind,page:"theme-parks",
       snippet:x.blurb,keywords:"theme park tycoon 2 tpt2 blueprint play guide workshop "+x.kind,resetTpt:true});
   });
-  DEALS.forEach(function(x){
-    INDEX.push({title:x.title,section:"Deals · "+x.kind,page:"deals",
-      snippet:x.blurb,keywords:"deal price sale sample "+x.kind,resetDeals:true});
-  });
+  /* Deal entries track the live feed when it loads, and the labeled
+     sample slots while it is unavailable. */
+  var dealIndexEntries=[];
+  function syncDealIndex(list,isLive){
+    dealIndexEntries.forEach(function(entry){
+      var i=INDEX.indexOf(entry);if(i>-1)INDEX.splice(i,1);
+    });
+    dealIndexEntries=(list||[]).map(function(x){
+      var kind=dealCategory(x);
+      var entry={title:x.title,section:"Deals · "+kind,page:"deals",
+        snippet:isLive?([x.price,x.retailer,x.source?"via "+x.source:""].filter(Boolean).join(" · ")
+          ||"See price at the retailer"):x.blurb,
+        keywords:"deal price sale "+(isLive?"today daily ":"sample ")+kind+" "+(x.retailer||"")+" "+(x.source||""),
+        resetDeals:true};
+      INDEX.push(entry);
+      return entry;
+    });
+  }
+  syncDealIndex(activeDeals(),LIVE_DEALS!==null);
+  window.__mlDealsChanged=syncDealIndex;
   [
     {title:"Matter checker: “Will it work in my house?”",section:"Smart Home · Tool",page:"smart-home",
      snippet:"Answer three questions to find out whether you need a Matter controller, a Thread border router, or nothing new.",

@@ -1,0 +1,1 @@
+{"$schema":"node_modules/wrangler/config-schema.json","assets":{"binding":"ASSETS","directory":".","run_worker_first":["/api/*"]},"compatibility_date":"2026-12-16","main":"worker.js","name":"matterloop","workers_dev":true}
