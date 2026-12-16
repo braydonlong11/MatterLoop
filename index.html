@@ -11,7 +11,7 @@ var savedTheme=savedPrefs.appearance||localStorage.getItem("matterloop-theme")||
 if(savedTheme==="dark"||savedTheme==="light")document.documentElement.setAttribute("data-theme",savedTheme);
 if(savedPrefs.textSize==="large")document.documentElement.setAttribute("data-text-size","large");
 if(savedPrefs.reduceMotion)document.documentElement.setAttribute("data-reduce-motion","true");
-if(savedPrefs.menu){var hiddenMenu=["apple","smart-home","theme-parks","automations","deals"].filter(function(k){return savedPrefs.menu[k]===false});
+if(savedPrefs.menu){var hiddenMenu=["tech","smart-home","theme-parks","automations","deals"].filter(function(k){return savedPrefs.menu[k]===false||(k==="tech"&&savedPrefs.menu.tech===undefined&&savedPrefs.menu.apple===false)});
 if(hiddenMenu.length)document.documentElement.setAttribute("data-menu-hidden",hiddenMenu.join(" "))}
 if(savedPrefs.topicsChosen===true||(savedPrefs.topicsChosen!==false&&savedPrefs.topics))
 document.documentElement.setAttribute("data-topics-chosen","true")}catch(e){}
@@ -52,7 +52,7 @@ document.documentElement.setAttribute("data-topics-chosen","true")}catch(e){}
   --title-matter:#d95d0e; --title-loop:#1d7f9e;
   --loop-pale:#93bfc9; --loop-red:#a8443f; --loop-dash:#e8762a;
   --contact-bg:#c2540c; --contact-ink:#ffffff;
-  --topic-apple:#0055b3; --topic-matter:#16697d; --topic-parks:#b23a1d;
+  --topic-tech:#0055b3; --topic-matter:#16697d; --topic-parks:#b23a1d;
   --topic-auto:#4b3fb8; --topic-deals:#8a5a00;
 }
 /* Dark palette: system preference by default, explicit Preferences choice wins */
@@ -68,7 +68,7 @@ document.documentElement.setAttribute("data-topics-chosen","true")}catch(e){}
   --nav-active-ink:#062a33;--nav-active-bg:#6fc7dc;
   --header-ink:#f4f1ea;--header-muted:#c9c3b6;--title-matter:#ff8f42;--title-loop:#55b6d1;
   --loop-pale:#4d7d8c;--loop-red:#d47a72;--loop-dash:#ff9a4d;--contact-bg:#ff8f42;--contact-ink:#2a1503;
-  --topic-apple:#82bfff;--topic-matter:#6fc7dc;--topic-parks:#ff9d85;
+  --topic-tech:#82bfff;--topic-matter:#6fc7dc;--topic-parks:#ff9d85;
   --topic-auto:#b3a8ff;--topic-deals:#f0c36d;}
 }
 :root[data-theme="dark"]{color-scheme:dark;--header-bg:#161a2e;--bg:#161a2e;--surface:#20243a;--surface2:#2a2f47;--surface3:#363c56;--header-hairline:rgba(255,255,255,.16);
@@ -82,7 +82,7 @@ document.documentElement.setAttribute("data-topics-chosen","true")}catch(e){}
   --nav-active-ink:#062a33;--nav-active-bg:#6fc7dc;
   --header-ink:#f4f1ea;--header-muted:#c9c3b6;--title-matter:#ff8f42;--title-loop:#55b6d1;
   --loop-pale:#4d7d8c;--loop-red:#d47a72;--loop-dash:#ff9a4d;--contact-bg:#ff8f42;--contact-ink:#2a1503;
-  --topic-apple:#82bfff;--topic-matter:#6fc7dc;--topic-parks:#ff9d85;
+  --topic-tech:#82bfff;--topic-matter:#6fc7dc;--topic-parks:#ff9d85;
   --topic-auto:#b3a8ff;--topic-deals:#f0c36d;}
 :root[data-theme="light"]{color-scheme:light}
 @media (prefers-contrast:more){
@@ -95,16 +95,16 @@ document.documentElement.setAttribute("data-topics-chosen","true")}catch(e){}
   :root[data-theme="dark"]{--muted:#ffffff;--faint:#e8e8ed;--line:#aeaeb2;--hairline:rgba(255,255,255,.45)}
 }
 @media (prefers-contrast:more){
-  :root{--accent:#004d40;--topic-apple:#004080;--topic-matter:#004d40;--topic-parks:#8c2b12;
+  :root{--accent:#004d40;--topic-tech:#004080;--topic-matter:#004d40;--topic-parks:#8c2b12;
     --topic-auto:#372a8c;--topic-deals:#664000;}
   .nav-float,.utility-bar,.card,.picker,details.guide,.prefs-sheet,.search-panel{border-color:var(--line)}
 }
 @media (prefers-color-scheme:dark) and (prefers-contrast:more){
-  :root:not([data-theme="light"]){--accent:#8ff5e2;--topic-apple:#a8d0ff;--topic-matter:#8ff5e2;
+  :root:not([data-theme="light"]){--accent:#8ff5e2;--topic-tech:#a8d0ff;--topic-matter:#8ff5e2;
     --topic-parks:#ffc0ad;--topic-auto:#cfc6ff;--topic-deals:#ffd98a;}
 }
 @media (prefers-contrast:more){
-  :root[data-theme="dark"]{--accent:#8ff5e2;--topic-apple:#a8d0ff;--topic-matter:#8ff5e2;
+  :root[data-theme="dark"]{--accent:#8ff5e2;--topic-tech:#a8d0ff;--topic-matter:#8ff5e2;
     --topic-parks:#ffc0ad;--topic-auto:#cfc6ff;--topic-deals:#ffd98a;}
 }
 @media (prefers-reduced-transparency:reduce){
@@ -404,7 +404,7 @@ nav.main{position:sticky;top:max(10px,env(safe-area-inset-top,0px));z-index:30;m
    (set before first paint from saved prefs) and the hidden attribute
    (set by script) both remove it, so it never flashes on load. */
 .nav-float button[hidden]{display:none!important}
-html[data-menu-hidden~="apple"] .nav-float button[data-page="apple"],
+html[data-menu-hidden~="tech"] .nav-float button[data-page="tech"],
 html[data-menu-hidden~="smart-home"] .nav-float button[data-page="smart-home"],
 html[data-menu-hidden~="theme-parks"] .nav-float button[data-page="theme-parks"],
 html[data-menu-hidden~="automations"] .nav-float button[data-page="automations"],
@@ -859,11 +859,57 @@ label.f .fallback-hint{display:block;margin:8px 0 0;color:var(--faint);font-size
 .fchip{min-height:44px;padding:10px 18px;border-radius:980px;border:0;background:var(--surface2);font-weight:600;color:var(--muted)}
 .fchip:hover{background:var(--surface3);color:var(--ink)}
 .fchip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.searchbox{flex:1 1 240px;max-width:380px;border-radius:980px!important;padding-left:18px!important;background:var(--surface2)!important;border-color:transparent!important}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .pill{font-size:.875rem;font-weight:600;background:var(--surface2);border-radius:980px;padding:4px 12px;color:var(--muted)}
 .lib-card h3,.deal-card h3,.tpt-card h3{font-size:1.3125rem;margin:12px 0 10px}
 .lib-card p,.deal-card p,.tpt-card p{color:var(--muted)}
+/* Toolbox findability: type filter left, browse order right.
+   Newest is the daily feed; A–Z and By topic show the whole
+   library at once, so an old tool is never behind a closed day. */
+.filter-group{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lib-modes{margin-left:auto}
+.fchip.mode{background:transparent;border:1px solid var(--hairline)}
+.fchip.mode:hover{background:var(--surface2);color:var(--ink)}
+.fchip.mode[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:transparent}
+@media(max-width:620px){.lib-modes{margin-left:0}}
+.lib-count{color:var(--faint);font-size:.9375rem;font-weight:600;margin:-10px 0 18px}
+#lib-groups .feed-group:first-child{margin-top:0}
+/* Pin: bookmark in the card corner. Pinned + recently used tools
+   collect in the Your tools shelf at the top of the Toolbox. */
+.lib-card{position:relative}
+.lib-card .cat{padding-right:48px}
+.pin-btn{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;
+  border:0;background:var(--surface2);color:var(--muted);display:grid;place-items:center;
+  transition:background .15s,color .15s}
+.pin-btn:hover{background:var(--surface3);color:var(--ink)}
+.pin-btn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.pin-btn[aria-pressed="true"]{background:var(--topic-auto);color:var(--bg)}
+.pin-btn[aria-pressed="true"] svg{fill:currentColor}
+.lib-shelf{margin-bottom:36px}
+.lib-shelf .shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.lib-shelf .shelf-head h3{font-size:1.3125rem;font-weight:700;letter-spacing:-.01em}
+.lib-shelf .shelf-note{color:var(--faint);font-size:.9375rem;font-weight:600}
+.shelf-box{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);
+  box-shadow:var(--shadow);margin-top:14px;overflow:hidden}
+.shelf-group-label{font-size:.875rem;font-weight:700;color:var(--topic-auto);
+  padding:16px 22px 2px}
+.shelf-item{border-top:1px solid var(--hairline)}
+.shelf-box>.shelf-group-label:first-child{padding-top:18px}
+.shelf-item+.shelf-group-label{border-top:1px solid var(--hairline);margin-top:8px;padding-top:18px}
+.shelf-box>.shelf-group-label+.shelf-item{border-top:0}
+.shelf-row{display:flex;align-items:center;gap:4px;padding:4px 12px 4px 14px}
+.shelf-row .pin-btn{position:static;flex:none}
+.shelf-main{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-align:left;
+  background:none;border:0;padding:10px 8px;min-height:52px;color:var(--ink)}
+.shelf-main .shelf-text{flex:1;min-width:0}
+.shelf-title{display:block;font-weight:650;font-size:1.0625rem;line-height:1.3}
+.shelf-sub{display:block;color:var(--faint);font-size:.875rem;font-weight:600;margin-top:2px}
+.shelf-chev{flex:none;color:var(--faint);font-size:1.375rem;line-height:1;transition:transform .15s}
+.shelf-main[aria-expanded="true"] .shelf-chev{transform:rotate(90deg)}
+.shelf-body{padding:0 22px 20px 66px}
+.shelf-body>p{color:var(--muted);max-width:46rem}
+.shelf-body .tool-actions{margin-top:14px}
+@media(max-width:620px){.shelf-body{padding-left:22px}.shelf-group-label{padding-left:22px}}
 details.steps{margin-top:14px}
 details.steps summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;display:flex;align-items:center;gap:4px;list-style:none}
 details.steps summary::-webkit-details-marker{display:none}
@@ -877,7 +923,7 @@ details.steps li{margin:7px 0}
    tile so cards in a row line up and nothing jumps while photos load.
    Feed photos are shot on white, so the tile stays white in both modes
    and contain keeps the whole product visible, never cropped. The
-   height cap keeps the wider Apple-page cards from ballooning. */
+   height cap keeps the wider Tech-page cards from ballooning. */
 .deal-media{position:relative;display:block;aspect-ratio:4/3;max-height:260px;
   margin-bottom:18px;border-radius:14px;overflow:hidden;background:#ffffff;
   border:1px solid var(--hairline);text-decoration:none}
@@ -1025,7 +1071,7 @@ html[data-reduce-motion="true"] .game-car.riding{transform:translate(38px,52px)}
 .day-option[aria-pressed="true"] .day-date{color:var(--nav-active-ink);opacity:.85}
 .archive-panel{margin-top:26px;padding-top:24px;border-top:1px solid var(--hairline)}
 .archive-panel[hidden]{display:none}
-.archive-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 16px;margin-bottom:18px}
+.archive-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:18px}
 .archive-head h3{font-size:clamp(1.375rem,3.5vw,1.75rem)}
 .archive-head .kicker{margin-bottom:4px}
 .archive-empty{color:var(--muted);max-width:44rem}
@@ -1143,8 +1189,7 @@ footer{margin-top:0;
   .picker-actions{flex:1 1 100%}
   .picker-actions .btn{flex:1 1 auto}
   .filters{gap:10px}
-  .searchbox{flex:1 1 100%;max-width:100%}
-  details.guide summary{padding:22px 20px}
+    details.guide summary{padding:22px 20px}
   .guide-body{padding:6px 20px 22px}
   /* Matter checker and other tools */
   .tool{padding:22px 18px}
@@ -1205,8 +1250,7 @@ footer{margin-top:0;
   .picker{padding:28px}
   .filters{gap:12px}
   .fchip{min-height:46px;padding:11px 19px}
-  .searchbox{flex:1 1 260px;max-width:340px}
-  details.guide summary{padding:26px}
+    details.guide summary{padding:26px}
   .guide-body{padding:6px 26px 26px}
   /* Matter checker and other tools */
   .tool{padding:32px}
@@ -1289,8 +1333,10 @@ footer{margin-top:0;
 /* Section clarity pass: every section starts the same way — clear
    space above it, one heading, one short intro line. The menu is
    just the pill shape — a visible
-   capsule outline with no filled background panel behind it —
-   scrolling away with the page. */
+   capsule outline with no filled background panel behind it. On
+   phones the menu and Preferences/Search stick and follow the
+   scroll (see the phone sticky block below); on larger screens
+   they scroll away with the page. */
 .page{--sec:var(--accent)}
 section{position:relative;margin-top:72px;padding:0 0 4px}
 .page[data-page="overview"] section{padding-top:0}
@@ -1323,11 +1369,10 @@ html[data-topics-chosen="true"] #digest{padding-top:0}
 /* Menu: just the pill shape, not a background — the section menu
    and Preferences/Search are visible capsule outlines with a
    transparent inside and no filled panel or strip behind them.
-   Only the selected tab carries a fill (the sliding pill). The
-   menu sits under the nameplate and scrolls away with the page
-   instead of sticking, so the labels never clash with cards
-   scrolling underneath; the back-to-top pill brings readers
-   back to it. */
+   Only the selected tab carries a fill (the sliding pill). On
+   larger screens the menu sits under the nameplate and scrolls
+   away with the page; on phones it sticks and follows the scroll
+   (phone sticky block below). */
 nav.main{position:relative;top:auto;background-color:transparent}
 .nav-float,.utility-bar{background:transparent;box-shadow:none;
   border:1.5px solid var(--line);
@@ -1341,9 +1386,47 @@ nav.main{position:relative;top:auto;background-color:transparent}
 }
 .nav-float button:hover,.utility-btn:hover{background:var(--surface2)}
 .nav-float button[aria-current="page"]:hover{background:transparent}
-/* Anchors no longer need to clear a sticky menu */
+/* Anchors no longer need to clear a sticky menu on larger screens */
 #digest,#authors-guide,#day-chooser,#daily-loop,#deals,#m-product{
   scroll-margin-top:20px}
+/* Phone: the menu bar and Preferences/Search follow as you scroll.
+   Both bars live inside nav.main, so making it sticky carries the
+   section menu and the search bar together. At the top they keep
+   the clear pill outline with nothing inside; once stuck (script
+   adds .is-stuck) each pill gains a frosted fill inside its own
+   outline — no panel or strip behind the pair — so the labels
+   stay readable over cards scrolling underneath. */
+@media(max-width:640px){
+  nav.main{position:sticky;top:max(8px,env(safe-area-inset-top,0px));
+    z-index:30}
+  .nav-float{transition:background-color .25s,box-shadow .25s}
+  .utility-bar{transition:background-color .25s,box-shadow .25s,
+    max-width .45s cubic-bezier(.22,1,.36,1),
+    padding .45s cubic-bezier(.22,1,.36,1)}
+  nav.main.is-stuck .nav-float,nav.main.is-stuck .utility-bar{
+    background:var(--nav-bg);
+    background:color-mix(in srgb,var(--nav-bg) 86%,transparent);
+    -webkit-backdrop-filter:blur(16px) saturate(1.4);
+    backdrop-filter:blur(16px) saturate(1.4);
+    box-shadow:var(--control-shadow)}
+  /* Search results hang below the stuck bars, so cap the panel to
+     the screen space left under them; it scrolls internally. */
+  .search-panel{max-height:calc(100dvh - 216px)}
+  /* Anchors clear the stuck bars (about 190px tall with the gap) */
+  #digest,#authors-guide,#day-chooser,#daily-loop,#deals,#m-product{
+    scroll-margin-top:202px}
+  html[data-text-size="large"] #digest,
+  html[data-text-size="large"] #authors-guide,
+  html[data-text-size="large"] #day-chooser,
+  html[data-text-size="large"] #daily-loop,
+  html[data-text-size="large"] #deals,
+  html[data-text-size="large"] #m-product{scroll-margin-top:228px}
+}
+@media(max-width:640px) and (prefers-reduced-transparency:reduce){
+  nav.main.is-stuck .nav-float,nav.main.is-stuck .utility-bar{
+    background:var(--nav-bg);
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+}
 @media(max-width:620px){
   section{margin-top:52px;padding-top:0}
   .page[data-page="overview"] section{padding-top:0}
@@ -1371,7 +1454,20 @@ details.example-howto{background:transparent;border:0;box-shadow:none;
 details.example-howto summary{min-height:44px;padding:10px 2px;
   font-size:.9375rem;font-weight:600;color:var(--accent)}
 details.example-howto ol{padding:2px 0 6px 24px}
-.more-stories-head{padding:16px 24px 2px}
+.more-stories-head{padding:12px 24px;align-items:center}
+@media(max-width:620px){.more-stories-head{padding:12px 20px}}
+/* More stories alignment: on wide screens each row is three
+   aligned columns — category, headline, chevron — so headlines
+   start on one shared edge and the panel's width is used instead
+   of leaving the right half empty with the chevron stranded at
+   the far edge. The category column lines up with the "More
+   stories" heading and the chevrons with the See all pill. */
+@media(min-width:900px){
+  .more-story{display:grid;grid-template-columns:190px minmax(0,1fr) auto;
+    column-gap:28px;align-items:center;padding:18px 24px}
+  .more-story .ms-main{display:contents}
+  .more-story .ms-head{margin-top:0}
+}
 .author-guide-meta{color:var(--faint);font-size:.9375rem;font-weight:600}
 .feed-label{color:var(--faint)}
 .page-head+section{margin-top:36px}
@@ -1388,7 +1484,8 @@ section+section::before{content:"";display:block;height:3px;
    the sub-line instead, so the heading and its line stay paired.
    (Author's Guide and Before you buy had no sub-line, so their
    headings sat flush against the card below.) */
-.sec-head{margin-bottom:20px}
+.sec-head{margin-bottom:20px;align-items:center}
+.sec-head .see-all{margin-top:0}
 .sec-head:has(+.sec-sub){margin-bottom:0}
 /* Author's Guide card on wide screens: title and button in the
    left column, the guide text in the right, so the card's width
@@ -1411,11 +1508,60 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
   details.example-howto ol{padding:2px 0 6px 24px}
 }
 @media (forced-colors:active){
-  .card,.picker,details.guide,.search-panel,.prefs-sheet,.chip,.fchip,.btn{border:1px solid CanvasText}
+  .card,.picker,details.guide,.search-panel,.prefs-sheet,.chip,.fchip,.btn,.shelf-box,.pin-btn{border:1px solid CanvasText}
   .nav-float button[aria-current="page"],.fchip[aria-pressed="true"],.chip[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}
   .nav-indicator{display:none}
   section+section::before{background:CanvasText}
 }
+/* Today is still looping: one quiet line where today's news will
+   land. Yesterday's sections nest inside the bottom chooser panel
+   and open only when the reader chooses Yesterday. */
+.looping{font-size:clamp(1.375rem,3vw,1.75rem);font-weight:750;color:var(--muted);margin-top:2px;
+  display:flex;align-items:center;gap:.18em;width:fit-content;max-width:100%;
+  position:relative;line-height:1.12;--loop-line-bottom:.248em;--loop-line-h:.124em}
+/* The blue track line runs all the way under the word, ending
+   exactly at the end of "Looping" — the ::after spans the whole
+   lockup at the track's height, so the drawn track and the line
+   under the word are one continuous line at any text size. */
+.looping::after{content:"";position:absolute;left:.05em;right:0;
+  bottom:var(--loop-line-bottom);height:var(--loop-line-h);
+  border-radius:999px;background:var(--title-loop)}
+.looping>span{position:relative;z-index:1}
+/* The word sits a little higher than the track so the line
+   runs under it without cutting through the p and g. */
+.looping>span:last-child{transform:translateY(-.2em)}
+.looping-small{font-size:1.125rem;--loop-line-bottom:.282em;--loop-line-h:.141em}
+/* Looping gets a little coaster loop of its own: a car runs in,
+   loops the loop, and runs out under the word to its end, over
+   and over. The track stays as a still drawing when motion is
+   reduced. The drawing is sized in em so it scales with the word
+   and the car still finishes at the word's end. */
+.looping-anim{display:inline-flex;flex:none}
+.looping-anim svg{width:2.971em;height:auto;display:block;overflow:visible}
+.looping-small .looping-anim svg{width:3.378em}
+.looping-track{fill:none;stroke:var(--title-loop);stroke-width:4;stroke-linecap:round}
+.looping-car{fill:var(--title-matter)}
+.looping-car2{fill:var(--loop-red);opacity:.7}
+@media (prefers-reduced-motion:reduce){.looping-car,.looping-car2{display:none}}
+html[data-reduce-motion="true"] .looping-car,
+html[data-reduce-motion="true"] .looping-car2{display:none}
+/* Under Looping, plainly: it is not loading — today's part is
+   still to come. */
+.looping-note{color:var(--faint);font-weight:600;font-size:.9375rem;margin-top:6px}
+[data-lib-body][hidden]{display:none}
+.page[data-page="overview"] .archive-day section{margin-top:0;padding-top:40px}
+.page[data-page="overview"] .archive-day>section:first-of-type{padding-top:2px}
+.archive-game-h{margin-top:44px;font-size:clamp(1.25rem,3vw,1.5rem);font-weight:750}
+.archive-day .archive-game{margin-top:18px}
+/* Section feeds: today, yesterday, and the day before show in
+   full; only older days sit behind a Show choice under their
+   own date label. */
+.feed-group-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.feed-group-head .feed-label{margin-bottom:0}
+[data-feed-body]{margin-top:14px}
+[data-feed-body][hidden]{display:none}
+#today[hidden]{display:none}
+#today[hidden]+section::before{display:none}
 </style>
 </head>
 <body>
@@ -1481,7 +1627,7 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
   <div class="nav-float" id="page-nav">
     <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
     <button type="button" data-page="overview" aria-current="page"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Overview</span></button>
-    <button type="button" data-page="apple"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Apple</span></button>
+    <button type="button" data-page="tech"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg><span>Tech</span></button>
     <button type="button" data-page="smart-home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/><circle cx="12" cy="14.5" r="2.2"/></svg><span>Smart Home</span></button>
     <button type="button" data-page="theme-parks"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19c3.5 0 4.5-8 8-8a4.6 4.6 0 1 1 4.6 4.6A4.6 4.6 0 0 1 10.5 11c3.5 0 4.5 8 11 8"/></svg><span>Theme Parks</span></button>
     <button type="button" data-page="automations"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M3 13.5h18"/><path d="M10 13.5v2h4v-2"/></svg><span>Toolbox</span></button>
@@ -1525,7 +1671,7 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
 
   <div class="picker" aria-labelledby="picker-h">
     <h3 id="picker-h">Build your digest</h3>
-    <p>Tap topics on or off — the digest below updates instantly. This is a one-time choice: we&rsquo;ll remember it, and you can change your topics anytime in Preferences.</p>
+    <p>Tap topics on or off — they shape your news digest. This is a one-time choice: we&rsquo;ll remember it, and you can change your topics anytime in Preferences.</p>
     <div class="chips" id="topic-chips"></div>
     <div class="picker-foot">
       <span id="picker-count" aria-live="polite"></span>
@@ -1537,39 +1683,29 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
   </div>
   </div>
 
-  <!-- 1 · Today's news (topic-filtered; always today — earlier
-       days expand inline at the bottom chooser, never up here) -->
-  <section id="digest">
-    <div class="sec-head"><h2 id="digest-h" tabindex="-1">Yesterday&rsquo;s news</h2></div>
-    <p class="sec-sub">Tuesday, Dec. 15 &mdash; the top three stories.</p>
-    <div id="digest-grid"></div>
-    <div id="digest-more"></div>
-    <div class="card empty" id="digest-empty">
-      <h3 class="serif" id="digest-empty-h" style="font-size:1.3125rem">No topics selected</h3>
-      <p id="digest-empty-p" style="margin:8px 0 14px">Turn at least one topic back on in Preferences to see today&rsquo;s digest.</p>
-      <button class="btn" id="digest-open-prefs" type="button">Open Preferences</button>
-    </div>
-    <p class="sr-only" id="topics-status" aria-live="polite"></p>
+  <!-- 1 · Today: still looping. Everything from yesterday sits
+       at the very bottom — scroll down and choose Yesterday. -->
+  <section id="today" aria-labelledby="today-h">
+    <div class="sec-head"><h2 id="today-h" tabindex="-1">Today&rsquo;s news</h2>
+    <button class="btn ghost small see-all" type="button" data-goto="news" aria-label="See all news from your chosen topics">See all &rarr;</button></div>
+    <p class="looping"><span class="looping-anim" aria-hidden="true"><svg viewBox="0 0 96 56" focusable="false"><path class="looping-track" d="M2 46 H36 C50 46 58 42 64 32 C72 18 64 4 50 4 C36 4 28 18 36 32 C42 42 52 46 66 46 H94"/><circle class="looping-car2" r="3.5"><animateMotion dur="3.4s" begin="-0.22s" repeatCount="indefinite" path="M2 46 H36 C50 46 58 42 64 32 C72 18 64 4 50 4 C36 4 28 18 36 32 C42 42 52 46 66 46 H237"/></circle><circle class="looping-car" r="5"><animateMotion dur="3.4s" repeatCount="indefinite" path="M2 46 H36 C50 46 58 42 64 32 C72 18 64 4 50 4 C36 4 28 18 36 32 C42 42 52 46 66 46 H237"/></circle></svg></span><span>Looping</span></p>
+    <p class="looping-note">Today&rsquo;s news is coming soon.</p>
   </section>
 
 
-  <!-- 2 · Toolbox highlights: the best three only — the checker plus
-       one Shortcut link and one automation idea. The full library
-       (search + filters) lives in the Toolbox tab. The Daily Loop
-       game is not a Toolbox item; it stays on Overview below. -->
+  <!-- 2 · Today's tools: new ones each day, dated like the news.
+       Only tools dated today show here; until today's are ready
+       this just says Looping, and yesterday's tools wait in the
+       Yesterday panel at the bottom. The full library (search +
+       filters) lives in the Toolbox tab. The Daily Loop game is
+       not a Toolbox item; it stays on Overview below. -->
   <section aria-labelledby="tools-auto-h" style="--sec:var(--topic-auto)">
     <div class="sec-head"><h2 id="tools-auto-h">Tools, Shortcuts &amp; automations</h2>
     <button class="btn ghost small see-all" type="button" data-goto="automations" aria-label="See all in the Toolbox">See all &rarr;</button></div>
-    <p class="sec-sub">Three to try now.</p>
-    <div class="grid c3">
-      <article class="card lib-card">
-        <p class="cat" style="color:var(--topic-matter)"><span class="dot" style="background:var(--topic-matter)"></span>Tool · Smart Home</p>
-        <h3>Matter checker: &ldquo;Will it work in my house?&rdquo;</h3>
-        <p>Type the exact name of what you&rsquo;re planning to buy and find out whether that specific model needs a Matter controller, a Thread border router, its own hub, or nothing new.</p>
-        <div class="meta"><span class="pill">2 minutes</span><span class="pill">Needs: the exact product name</span></div>
-        <div class="tool-actions"><button class="btn small" type="button" data-goto="smart-home" data-goto-target="m-product">Open the checker</button></div>
-      </article>
-      <div id="lib-preview" style="display:contents"></div>
+    <p class="sec-sub" id="tools-overview-sub" hidden>Today&rsquo;s new tools — three to try now.</p>
+    <div id="tools-overview-body">
+      <p class="looping"><span class="looping-anim" aria-hidden="true"><svg viewBox="0 0 96 56" focusable="false"><path class="looping-track" d="M2 46 H36 C50 46 58 42 64 32 C72 18 64 4 50 4 C36 4 28 18 36 32 C42 42 52 46 66 46 H94"/><circle class="looping-car2" r="3.5"><animateMotion dur="3.4s" begin="-0.22s" repeatCount="indefinite" path="M2 46 H36 C50 46 58 42 64 32 C72 18 64 4 50 4 C36 4 28 18 36 32 C42 42 52 46 66 46 H237"/></circle><circle class="looping-car" r="5"><animateMotion dur="3.4s" repeatCount="indefinite" path="M2 46 H36 C50 46 58 42 64 32 C72 18 64 4 50 4 C36 4 28 18 36 32 C42 42 52 46 66 46 H237"/></circle></svg></span><span>Looping</span></p>
+      <p class="looping-note">New tools are coming soon.</p>
     </div>
   </section>
 
@@ -1590,7 +1726,7 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
        day — only the course and coaster change. -->
   <section id="daily-loop" aria-labelledby="daily-loop-h" style="--sec:var(--coral)">
     <div class="sec-head"><h2 id="daily-loop-h">Daily Loop</h2></div>
-    <p class="sec-sub">Three questions a day. Right answers speed your runner up &mdash; get all three for the finish coaster.</p>
+    <p class="sec-sub">Pick your topic first &mdash; three questions and a fun fact to match. Right answers speed your runner up; get all three for the finish coaster.</p>
     <article class="card game-card" id="game-card-today">
       <div class="game-top">
         <span class="game-progress js-game-progress" id="game-progress">Question 1 of 3</span>
@@ -1605,6 +1741,7 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
       <div class="game-scene" aria-hidden="true">
         <svg class="track" viewBox="0 0 800 190" preserveAspectRatio="none" focusable="false">
           <path class="js-game-course-path" id="game-course-path" d="M30 150 H560" stroke="var(--loop-red)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 10" fill="none"/>
+          <path class="js-game-connector" d="M556 140 C558 146 542 150 560 150" stroke="var(--loop-red)" stroke-width="5" stroke-linecap="round" fill="none"/>
           <circle class="js-game-start-dot" id="game-start-dot" cx="30" cy="150" r="7" fill="var(--good)"/>
           <g class="js-game-finish-flag" id="game-finish-flag" stroke="var(--faint)" stroke-width="3"><path d="M556 150 V104"/></g>
           <path class="js-game-finish-pennant" id="game-finish-pennant" d="M556 104 l30 9 -30 9 Z" fill="var(--title-matter)"/>
@@ -1635,30 +1772,18 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
     <p class="caveat">One play a day. Earlier days stay open as practice.</p>
   </section>
 
-  <!-- 7 · Author's Guide for the Day: last content section.
-       One daily pick/note from the author — what to be interested
-       in today. The Dec. 15 example guide below models the shape;
-       the author writes the real one each day, in his own voice. -->
-  <section id="authors-guide" aria-labelledby="authors-guide-h" style="--sec:var(--contact-bg)">
-    <div class="sec-head"><h2 id="authors-guide-h">Author&rsquo;s Guide</h2></div>
-    <article class="card author-guide-card">
-      <p class="author-guide-meta"><span id="authors-guide-date">Dec. 15</span> &middot; Daily pick</p>
-      <h3>Before the Home Collection, check the hub</h3>
-      <p>Yesterday&rsquo;s biggest smart-home story was Apple&rsquo;s Home Collection reaching stores today — LG cameras, a doorbell, a thermostat, and a Matter-over-Thread deadbolt that unlocks as you walk up. The gadgets are the fun part, but the lock needs an Apple Home hub to set up, and at $349.95 it&rsquo;s the priciest thing in the lineup. The guide&rsquo;s job is to say the useful thing the announcement doesn&rsquo;t: the hub comes first, and the first reviews matter more than launch day.</p>
-      <p><strong>Try this today:</strong> if a Home Collection device is on your list, run the Matter checker first. Type its exact name and the checker tells you whether your house is ready or whether a hub has to come before the gadget.</p>
-      <div class="tool-actions"><button class="btn small" type="button" data-goto="smart-home">Try the Matter checker</button></div>
-    </article>
-  </section>
 
-  <!-- 8 · Day chooser: earlier editions expand inline here, at the
-       bottom, under the chooser. Today above stays untouched. -->
+  <!-- 8 · Yesterday: everything from yesterday lives here, at the
+       very bottom. It stays closed until the reader scrolls down
+       and chooses Yesterday; then the news, Author's Guide, tools, and
+       Daily Loop game expand inline under the chooser. -->
   <section id="day-chooser" aria-labelledby="day-chooser-h" style="--sec:var(--faint)">
     <div class="card day-chooser">
-      <h2 id="day-chooser-h">Catch an earlier day</h2>
-      <p>Open yesterday&rsquo;s Daily Loop as practice. Today stays as it is.</p>
+      <h2 id="day-chooser-h">Yesterday</h2>
+      <p>Tuesday, Dec. 15 &mdash; the news, Author&rsquo;s Guide, tools, and Daily Loop game. Open it only if you want it.</p>
       <div class="day-options" role="group" aria-label="Choose which day to show">
         <button type="button" class="day-option" data-digest-day="today" aria-pressed="true">Today<span class="day-date" data-day-date="today"></span></button>
-        <button type="button" class="day-option" data-digest-day="yesterday" aria-pressed="false">Yesterday&rsquo;s game<span class="day-date">Tue, Dec 15</span></button>
+        <button type="button" class="day-option" data-digest-day="yesterday" aria-pressed="false">Yesterday<span class="day-date">Tue, Dec 15</span></button>
       </div>
       <div class="archive-panel" id="archive-panel" hidden>
         <p class="sr-only" id="archive-status" aria-live="polite"></p>
@@ -1669,6 +1794,37 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
             </div>
             <button type="button" class="btn ghost small" data-archive-close="yesterday">Close</button>
           </div>
+  <section id="digest" style="--sec:var(--accent)">
+    <div class="sec-head"><h2 id="digest-h" tabindex="-1">Yesterday&rsquo;s news</h2>
+    <button class="btn ghost small see-all" type="button" data-goto="news" aria-label="See all news from your chosen topics">See all &rarr;</button></div>
+    <p class="sec-sub">Tuesday, Dec. 15 &mdash; the top three stories.</p>
+    <div id="digest-grid"></div>
+    <div id="digest-more"></div>
+    <div class="card empty" id="digest-empty">
+      <h3 class="serif" id="digest-empty-h" style="font-size:1.3125rem">No topics selected</h3>
+      <p id="digest-empty-p" style="margin:8px 0 14px">Turn at least one topic back on in Preferences to see the news.</p>
+      <button class="btn" id="digest-open-prefs" type="button">Open Preferences</button>
+    </div>
+    <p class="sr-only" id="topics-status" aria-live="polite"></p>
+  </section>
+
+  <section id="authors-guide" aria-labelledby="authors-guide-h" style="--sec:var(--contact-bg)">
+    <div class="sec-head"><h2 id="authors-guide-h">Author&rsquo;s Guide</h2></div>
+    <article class="card author-guide-card">
+      <p class="author-guide-meta"><span id="authors-guide-date">Dec. 15</span> &middot; Daily pick</p>
+      <h3>Before the Home Collection, check the hub</h3>
+      <p>Yesterday&rsquo;s biggest smart-home story was Apple&rsquo;s Home Collection reaching stores today — LG cameras, a doorbell, a thermostat, and a Matter-over-Thread deadbolt that unlocks as you walk up. The gadgets are the fun part, but the lock needs an Apple Home hub to set up, and at $349.95 it&rsquo;s the priciest thing in the lineup. The guide&rsquo;s job is to say the useful thing the announcement doesn&rsquo;t: the hub comes first, and the first reviews matter more than launch day.</p>
+      <p><strong>Try this today:</strong> if a Home Collection device is on your list, run the Matter checker first. Type its exact name and the checker tells you whether your house is ready or whether a hub has to come before the gadget.</p>
+      <div class="tool-actions"><button class="btn small" type="button" data-goto="automations" data-goto-target="m-product">Try the Matter checker</button></div>
+    </article>
+  </section>
+  <section id="archive-tools" aria-labelledby="archive-tools-h" style="--sec:var(--topic-auto)">
+    <div class="sec-head"><h2 id="archive-tools-h">Yesterday&rsquo;s tools</h2>
+    <button class="btn ghost small see-all" type="button" data-goto="automations" aria-label="See all tools in the Toolbox">See all &rarr;</button></div>
+    <p class="sec-sub" id="archive-tools-sub">Tuesday, Dec. 15</p>
+    <div class="grid c3" id="archive-tools-grid"></div>
+  </section>
+          <h3 class="archive-game-h">Yesterday&rsquo;s Daily Loop &mdash; practice</h3>
           <div class="archive-game" data-archive-game="yesterday"></div>
         </div>
       </div>
@@ -1676,50 +1832,107 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
   </section>
 </div><!-- /overview -->
 
-<!-- Apple page -->
-<div class="page" data-page="apple" style="--sec:var(--topic-apple)">
+<!-- All your news: every story from the topics the reader chose,
+     together in one place. Reached by See all on the news
+     sections; not a menu tab of its own. -->
+<div class="page" data-page="news">
   <div class="page-head">
-    <h2>Apple, explained for students</h2>
-    <p class="lede">What Apple announced, and what it means for your devices.</p>
+    <h2>All your news</h2>
+    <p class="lede" id="news-all-lede">Every story from the topics you chose, together in one place.</p>
+  </div>
+  <section aria-labelledby="news-all-h">
+    <div class="sec-head"><h2 id="news-all-h">Latest stories</h2>
+    <button class="btn ghost small see-all" type="button" id="news-open-prefs">Change topics</button></div>
+    <div id="news-all"></div>
+    <div class="card empty" id="news-all-empty">
+      <h3 class="serif" id="news-all-empty-h" style="font-size:1.3125rem">No topics selected</h3>
+      <p id="news-all-empty-p" style="margin:8px 0 14px">Turn at least one topic back on in Preferences to see the news.</p>
+      <button class="btn" id="news-empty-prefs" type="button">Open Preferences</button>
+    </div>
+  </section>
+  <div class="back-row"><button class="btn ghost small" type="button" data-goto="overview">&larr; Back to Overview</button></div>
+</div><!-- /news -->
+
+<!-- Tech page -->
+<div class="page" data-page="tech" style="--sec:var(--topic-tech)">
+  <div class="page-head">
+    <h2>Tech, explained</h2>
+    <p class="lede">What the tech world announced, and what it means for your devices.</p>
   </div>
   <section>
-    <div class="sec-head"><h2>Latest in Apple</h2></div>
-    <div data-digest-topic="apple"></div>
+    <div class="sec-head"><h2>Latest in Tech</h2></div>
+    <div data-digest-topic="tech"></div>
   </section>
 <section>
-    <div class="sec-head"><h2>Apple guides</h2></div>
-    <div class="grid c2" data-guide-topic="apple"></div>
+    <div class="sec-head"><h2>Tech guides</h2></div>
+    <div class="grid c2" data-guide-topic="tech"></div>
     <div class="card" style="margin-top:16px">
-      <h3 class="serif" style="font-size:1.25rem">Shortcuts &amp; Apple Home automations</h3>
-      <p style="color:var(--muted);margin:8px 0 4px">Copy-able Shortcuts recipes and Apple Home automations live in the Toolbox.</p>
+      <h3 class="serif" style="font-size:1.25rem">Tools &amp; automations</h3>
+      <p style="color:var(--muted);margin:8px 0 4px">Copy-able automations and handy tools live in the Toolbox.</p>
       <div class="tool-actions"><button class="btn small" type="button" data-goto="automations">Browse the Toolbox</button></div>
     </div>
   </section>
 <section>
-    <div class="sec-head"><h2>Apple deals</h2>
+    <div class="sec-head"><h2>Tech deals</h2>
     <button class="btn ghost small see-all" type="button" data-goto="deals" aria-label="See all deals">All deals &rarr;</button></div>
-    <p class="sec-sub deal-status" id="apple-deals-status" style="margin-top:8px" aria-live="polite">Loading today&rsquo;s deals&hellip;</p>
-    <div class="grid c2" id="apple-deals"></div>
+    <p class="sec-sub deal-status" id="tech-deals-status" style="margin-top:8px" aria-live="polite">Loading today&rsquo;s deals&hellip;</p>
+    <div class="grid c2" id="tech-deals"></div>
   </section>
   <div class="back-row"><button class="btn ghost small" type="button" data-goto="overview">&larr; Back to Overview</button></div>
-</div><!-- /apple -->
+</div><!-- /tech -->
 
 <!-- Smart Home page -->
 <div class="page" data-page="smart-home" style="--sec:var(--topic-matter)">
   <div class="page-head">
-    <h2>Smart home, without the confusion</h2>
-    <p class="lede">News, plain-English guides, and a checker to use before you buy.</p>
+    <h2>Smart home, thread through what matters</h2>
+    <p class="lede">News and plain-English guides &mdash; and a checker in the Toolbox to use before you buy.</p>
   </div>
   <section>
     <div class="sec-head"><h2>Latest in Smart Home</h2></div>
     <div data-digest-topic="matter"></div>
   </section>
 <section>
+    <div class="sec-head"><h2>Smart-home guides</h2></div>
+    <div class="grid c2" data-guide-topic="matter"></div>
+  </section>
+<section>
+    <div class="sec-head"><h2>Before you buy</h2></div>
+    <div class="card">
+      <h3 class="serif" style="font-size:1.25rem">Matter checker: &ldquo;Will it work in my house?&rdquo;</h3>
+      <p style="color:var(--muted);margin:8px 0 4px">Buying a smart-home device? The checker lives in the Toolbox &mdash; type the exact product name and it tells you whether you need a Matter controller, a Thread border router, its own hub, or nothing new.</p>
+      <div class="tool-actions"><button class="btn small" type="button" data-goto="automations" data-goto-target="m-product">Open the Matter checker in the Toolbox</button></div>
+    </div>
+  </section>
+  <div class="back-row"><button class="btn ghost small" type="button" data-goto="overview">&larr; Back to Overview</button></div>
+</div><!-- /smart-home -->
+
+<!-- Toolbox page (tools, Shortcut links & automation ideas) -->
+<div class="page" data-page="automations" style="--sec:var(--topic-auto)">
+  <div class="page-head">
+    <h2>Tools, Shortcuts &amp; automations</h2>
+    <p class="lede">New ones each day, and old ones never leave &mdash; pin the tools you use and they stay at the top, or browse the whole library A&ndash;Z or by topic.</p>
+  </div>
+  <section id="automations">
+    <!-- Your tools shelf: pinned + recently used, filled by
+         renderLibShelf() once the reader has pinned or used
+         something. Empty (and hidden) on a first visit. -->
+    <div id="lib-shelf"></div>
+    <div class="filters">
+      <div class="filter-group" role="group" aria-label="Filter by type" id="lib-filters"></div>
+      <div class="filter-group lib-modes" role="group" aria-label="Browse order" id="lib-modes"></div>
+    </div>
+    <p class="lib-count" id="lib-count" aria-live="polite"></p>
+    <div id="lib-groups"></div>
+    <div class="card empty" id="lib-empty"><h3 class="serif" style="font-size:1.25rem">Nothing in this filter yet</h3>
+      <p style="margin-top:8px">Try All, browse A&ndash;Z &mdash; or use Search up top, which covers ideas, Shortcut links, and tools.</p></div>
+  </section>
+<section>
     <div class="sec-head"><h2>Before you buy</h2></div>
 
-    <!-- Matter checker -->
+    <!-- Matter checker: the tool itself lives here in the Toolbox;
+         Smart Home only suggests it and links here. -->
     <article class="card tool" aria-labelledby="matter-h">
-      <div class="tool-head"><span class="tool-num">1</span><div>
+      <div class="tool-head"><div>
         <h3 id="matter-h">Matter checker: &ldquo;Will it work in my house?&rdquo;</h3>
       </div></div>
       <p class="sub">Type the <strong>exact name</strong> of what you&rsquo;re planning to buy — not just &ldquo;a light bulb&rdquo; or &ldquo;a switch.&rdquo; The checker recognizes known Matter, Thread, HomeKit, Zigbee, and Z-Wave products and answers for that specific model in your setup: whether you need a <strong>Matter controller</strong> (the brain that runs your smart home), a <strong>Thread border router</strong> (the bridge that lets Thread devices reach your network), its own hub, or nothing new. If it doesn&rsquo;t know your exact model yet, it will say so instead of guessing.</p>
@@ -1771,33 +1984,6 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
     </article>
   </section>
 <section>
-    <div class="sec-head"><h2>Smart-home guides</h2></div>
-    <div class="grid c2" data-guide-topic="matter"></div>
-  </section>
-  <div class="back-row"><button class="btn ghost small" type="button" data-goto="overview">&larr; Back to Overview</button></div>
-</div><!-- /smart-home -->
-
-<!-- Toolbox page (tools, Shortcut links & automation ideas) -->
-<div class="page" data-page="automations" style="--sec:var(--topic-auto)">
-  <div class="page-head">
-    <h2>Tools, Shortcuts &amp; automations</h2>
-    <p class="lede">One library &mdash; search it, or filter by type.</p>
-  </div>
-  <section id="automations">
-    <div class="filters">
-      <input class="searchbox" type="search" id="lib-search" placeholder="Search ideas, shortcuts &amp; tools… e.g. checker, lock, morning" aria-label="Search automation ideas, Shortcut links, and tools">
-      <span id="lib-filters" style="display:contents"></span>
-    </div>
-    <div class="grid c3" id="lib-grid"></div>
-    <div class="feed-foot" id="lib-feed-foot"></div>
-    <div class="card empty" id="lib-empty"><h3 class="serif" style="font-size:1.25rem">Nothing matches that search</h3>
-      <p style="margin-top:8px">Try a shorter word, or clear the type filter — search covers ideas, Shortcut links, and tools.</p></div>
-  </section>
-<section>
-    <div class="sec-head"><h2>Latest automation stories</h2></div>
-    <div data-digest-topic="auto"></div>
-  </section>
-<section>
     <div class="sec-head"><h2>Automation guides</h2></div>
     <div class="grid c2" data-guide-topic="auto"></div>
   </section>
@@ -1807,7 +1993,7 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
 <!-- Theme Parks page -->
 <div class="page" data-page="theme-parks" style="--sec:var(--topic-parks)">
   <div class="page-head">
-    <h2>Theme park news, and how parks really work</h2>
+    <h2>Loop around theme park news</h2>
     <p class="lede">New rides, openings, and park changes &mdash; read past the concept art.</p>
   </div>
   <section>
@@ -1856,7 +2042,7 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
 
 <footer><div class="wrap">
   <span><strong class="serif" style="color:var(--ink)">Matterloop</strong> — Loop in what matters. Deals refresh daily; prices can change, so confirm at the retailer.</span>
-  <span>Digest Mon · Wed · Fri · Deals daily</span>
+  <span>Kept up to date every day</span>
   <span class="fine">Matterloop is an independent student publication, not affiliated with any company.</span>
 </div></footer>
 
@@ -1879,7 +2065,7 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
       <h3>Topics you&rsquo;re interested in</h3>
       <p class="hint">Controls which stories appear in your Overview digest. After your first pick, this is where you change topics.</p>
       <div class="pref-rows" id="pref-topics">
-        <label class="pref-row"><span class="pref-name"><span class="dot" style="background:var(--topic-apple)"></span>Apple</span><input type="checkbox" data-topic-pref="apple" aria-label="Apple stories in my digest"></label>
+        <label class="pref-row"><span class="pref-name"><span class="dot" style="background:var(--topic-tech)"></span>Tech</span><input type="checkbox" data-topic-pref="tech" aria-label="Tech stories in my digest"></label>
         <label class="pref-row"><span class="pref-name"><span class="dot" style="background:var(--topic-matter)"></span>Smart Home</span><input type="checkbox" data-topic-pref="matter" aria-label="Smart Home stories in my digest"></label>
         <label class="pref-row"><span class="pref-name"><span class="dot" style="background:var(--topic-parks)"></span>Theme Parks</span><input type="checkbox" data-topic-pref="parks" aria-label="Theme Parks stories in my digest"></label>
         <label class="pref-row"><span class="pref-name"><span class="dot" style="background:var(--topic-auto)"></span>Automations</span><input type="checkbox" data-topic-pref="auto" aria-label="Automations stories in my digest"></label>
@@ -1891,7 +2077,7 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
       <h3>Menu bar</h3>
       <p class="hint">Choose which sections show in the menu bar. Turn one off and it disappears from the bar completely. Overview always stays. This only changes the menu &mdash; your digest topics above are separate.</p>
       <div class="pref-rows" id="pref-menu">
-        <label class="pref-row"><span class="pref-name"><span class="dot" style="background:var(--topic-apple)"></span>Apple</span><input type="checkbox" data-menu-pref="apple" aria-label="Show Apple in the menu bar"></label>
+        <label class="pref-row"><span class="pref-name"><span class="dot" style="background:var(--topic-tech)"></span>Tech</span><input type="checkbox" data-menu-pref="tech" aria-label="Show Tech in the menu bar"></label>
         <label class="pref-row"><span class="pref-name"><span class="dot" style="background:var(--topic-matter)"></span>Smart Home</span><input type="checkbox" data-menu-pref="smart-home" aria-label="Show Smart Home in the menu bar"></label>
         <label class="pref-row"><span class="pref-name"><span class="dot" style="background:var(--topic-parks)"></span>Theme Parks</span><input type="checkbox" data-menu-pref="theme-parks" aria-label="Show Theme Parks in the menu bar"></label>
         <label class="pref-row"><span class="pref-name"><span class="dot" style="background:var(--topic-auto)"></span>Toolbox</span><input type="checkbox" data-menu-pref="automations" aria-label="Show Toolbox in the menu bar"></label>
@@ -1901,7 +2087,7 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
 
     <div class="prefs-group">
       <h3>Daily Loop trivia</h3>
-      <p class="hint">Which type of trivia questions the Daily Loop game draws each day. Theme Parks &amp; Tycoon is opt-in, for fans. You can also change this on the game card before you start.</p>
+      <p class="hint">Which topic the Daily Loop game uses each day &mdash; the questions and the end-of-run fun fact both follow this pick. Theme Parks &amp; Tycoon is opt-in, for fans. You can also change this on the game card before you start.</p>
       <label class="f"><span class="sr-only">Daily Loop trivia type</span>
         <select id="pref-trivia-type">
           <option value="all">All Tech News</option>
@@ -1954,7 +2140,7 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
       <label class="f"><span class="sr-only">Default landing section</span>
         <select id="pref-landing">
           <option value="overview">Overview</option>
-          <option value="apple">Apple</option>
+          <option value="tech">Tech</option>
           <option value="smart-home">Smart Home</option>
           <option value="theme-parks">Theme Parks</option>
           <option value="automations">Toolbox</option>
@@ -1991,9 +2177,9 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
     <div class="about-part" id="about-me-part">
       <h3 id="about-me-h" tabindex="-1">About Me</h3>
       <p>I&rsquo;m the student editor behind Matterloop — a student-run publication built around one idea: the interesting stuff is usually a system. A Thread mesh deciding how messages hop around a house, a theme park moving thousands of people through queues, an automation quietly running the morning routine.</p>
-      <p>I know Apple gear, Matter/Thread smart homes, automations, and theme parks (real ones and Theme Park Tycoon 2) from hands-on experience, and I&rsquo;m learning real web skills by building this site in the open — starting with writing, editing, and product decisions, adding code a little at a time.</p>
+      <p>I know tech &mdash; phones, computers, and apps &mdash; Matter/Thread smart homes, automations, and theme parks (real ones and Theme Park Tycoon 2) from hands-on experience, and I&rsquo;m learning real web skills by building this site in the open — starting with writing, editing, and product decisions, adding code a little at a time.</p>
       <div class="meta" aria-label="What Matterloop covers">
-        <span class="pill">Apple</span><span class="pill">Smart Home</span><span class="pill">Theme Parks</span><span class="pill">Automations</span><span class="pill">Deals</span>
+        <span class="pill">Tech</span><span class="pill">Smart Home</span><span class="pill">Theme Parks</span><span class="pill">Automations</span><span class="pill">Deals</span>
       </div>
       <p>The name carries the idea: <strong style="color:var(--ink)">Matter</strong> — the smart-home standard, and stuff that matters — plus <strong style="color:var(--ink)">loop</strong>: coaster loops and automation loops. Matterloop is an independent student publication, not affiliated with any company.</p>
       <p><strong style="color:var(--ink)">How Matterloop works:</strong> each edition picks the day&rsquo;s real stories, summarizes them in plain English, and links to the original reporting on every card.</p>
@@ -2007,7 +2193,7 @@ details.example-howto summary{background:transparent;-webkit-tap-highlight-color
           <label class="f"><span>Your name (optional)</span><input type="text" id="tip-name" autocomplete="name" placeholder="First name or handle"></label>
           <label class="f"><span>Topic</span>
             <select id="tip-topic">
-              <option>Apple / tech news tip</option><option>Matter &amp; smart home help</option>
+              <option>Tech news tip</option><option>Matter &amp; smart home help</option>
               <option>Theme park / TPT2</option><option>Deal spotted</option>
               <option>Automation idea</option><option>Something else</option>
             </select></label>
@@ -2036,8 +2222,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 /* ---------- Preferences: one saved object drives topics, appearance,
    text size, motion, and the default landing section ---- */
 var PREFS_KEY="matterloop-prefs";
-var PREFS_DEFAULTS={topics:{apple:true,matter:true,parks:true,auto:true,deals:true},
-  menu:{apple:true,"smart-home":true,"theme-parks":true,automations:true,deals:true},
+var PREFS_DEFAULTS={topics:{tech:true,matter:true,parks:true,auto:true,deals:true},
+  menu:{tech:true,"smart-home":true,"theme-parks":true,automations:true,deals:true},
   appearance:"system",textSize:"standard",units:"fahrenheit",reduceMotion:false,landing:"overview",
   triviaType:"all",topicsChosen:false};
 function loadPrefs(){
@@ -2054,6 +2240,10 @@ function loadPrefs(){
         if(typeof saved.topicsChosen==="boolean")p.topicsChosen=saved.topicsChosen;
         else if(saved.topics)p.topicsChosen=true;
         if(saved.menu)for(var m in p.menu)if(typeof saved.menu[m]==="boolean")p.menu[m]=saved.menu[m];
+        /* The Apple section became Tech: carry saved Apple topic/menu
+           choices over so nobody's digest or menu changes under them. */
+        if(saved.topics&&typeof saved.topics.tech!=="boolean"&&typeof saved.topics.apple==="boolean")p.topics.tech=saved.topics.apple;
+        if(saved.menu&&typeof saved.menu.tech!=="boolean"&&typeof saved.menu.apple==="boolean")p.menu.tech=saved.menu.apple;
         if(["system","light","dark"].indexOf(saved.appearance)>-1)p.appearance=saved.appearance;
         if(["standard","large"].indexOf(saved.textSize)>-1)p.textSize=saved.textSize;
         if(["fahrenheit","celsius"].indexOf(saved.units)>-1)p.units=saved.units;
@@ -2062,7 +2252,8 @@ function loadPrefs(){
         /* Migrate saved choices for sections that no longer exist
            (e.g. a removed section as landing) safely to Overview;
            stale topic/menu keys are simply not copied above. */
-        if(["overview","apple","smart-home","theme-parks","automations","deals"].indexOf(saved.landing)>-1)p.landing=saved.landing;
+        if(["overview","tech","smart-home","theme-parks","automations","deals"].indexOf(saved.landing)>-1)p.landing=saved.landing;
+        else if(saved.landing==="apple")p.landing="tech";
         else if(typeof saved.landing==="string")p.landing="overview";
       }
     }else{
@@ -2114,7 +2305,7 @@ function reduceMotionOn(){
 applyAppearance();applyTextSize();applyMotion();
 
 /* ---------- Page switching ---------- */
-var PAGE_TITLES={overview:"Overview",apple:"Apple","smart-home":"Smart Home",
+var PAGE_TITLES={overview:"Overview",news:"All your news",tech:"Tech","smart-home":"Smart Home",
  "theme-parks":"Theme Parks",automations:"Toolbox",deals:"Deals"};
 /* Sliding pill behind the selected menu tab */
 function moveNavIndicator(){
@@ -2134,10 +2325,12 @@ window.__mlMoveNav=moveNavIndicator;
 window.addEventListener("resize",moveNavIndicator);
 window.addEventListener("load",moveNavIndicator);
 function showPage(id,scroll){
+  if(id==="apple")id="tech"; /* old #apple links land on Tech */
   if(!PAGE_TITLES[id])id="overview";
   $$(".page").forEach(function(p){p.classList.toggle("active",p.getAttribute("data-page")===id)});
   $$("#page-nav button").forEach(function(b){
-    var on=b.getAttribute("data-page")===id;
+    var on=b.getAttribute("data-page")===id
+      ||(id==="news"&&b.getAttribute("data-page")==="overview");
     if(on){b.setAttribute("aria-current","page")}else{b.removeAttribute("aria-current")}
     /* Only nudge a sideways-scrolling menu (tablet/desktop); the phone
        grid shows every tab, and scrollIntoView would jump the page */
@@ -2411,7 +2604,7 @@ showPage(initialPage,false);
 
 /* ---------- Topics + digest ---------- */
 var TOPICS=[
- {id:"apple",label:"Apple & Tech",color:"var(--topic-apple)"},
+ {id:"tech",label:"Tech",color:"var(--topic-tech)"},
  {id:"matter",label:"Matter & Smart Home",color:"var(--topic-matter)"},
  {id:"parks",label:"Theme Parks",color:"var(--topic-parks)"},
  {id:"deals",label:"Deals",color:"var(--topic-deals)"},
@@ -2441,7 +2634,7 @@ var DIGEST=[
   alt:"Apple Home Collection devices by LG: a round keypad, silver deadbolt, indoor camera, thermostat showing 68 degrees, and a video doorbell",
   caption:"The Apple Home Collection lineup by LG — keypad and deadbolt, indoor camera, thermostat, and video doorbell.",
   move:"Lead with the date, the prices, and what to check before buying — not just that a product exists."},
- {topic:"apple",when:"yesterday",date:"Tuesday, December 15, 2026",
+ {topic:"tech",when:"yesterday",date:"Tuesday, December 15, 2026",
   head:"App Store subscriptions can now be bought for a whole group — up to 100 seats in one purchase",
   why:"Apple turned on Group Purchases: a developer can sell multiple seats of an app's subscription as a single in-app purchase. The buyer holds the first seat and invites everyone else, who join with their own Apple accounts; groups can hold up to 100 people, and the option is on by default in App Store Connect. Apple also added App Replacement, letting a rebuilt app take over the old app's icon and Home Screen spot. Why it matters: a club, team, or family no longer needs everyone buying the same subscription separately — one purchase can cover the group, if the app's developer sets it up.",
   source:"TechCrunch, Dec. 15, 2026",url:"https://techcrunch.com/2026/12/15/apple-expands-the-app-stores-business-model-by-letting-devs-offer-group-subscriptions/",
@@ -2462,7 +2655,7 @@ var DIGEST=[
   why:"With iOS 27.3, one Siri AI request can now control multiple smart-home accessories and scenes at once — Apple's example is turning off the living room lights and running a Movie Night scene in a single sentence, no hand-built scene pairing the two. The update also adds Home app support for the new Apple Home Collection accessories. Why it matters: voice control stops being one command per gadget. The automation you used to build as a scene can now just be spoken — worth testing on lights and scenes first before trusting it with locks.",
   source:"9to5Mac, Dec. 15, 2026",url:"https://9to5mac.com/2026/12/15/apple-home-gets-upgraded-in-two-ways-with-ios-27-3/",
   move:"No photo needed here — the example sentence is the picture. Add images when they show something words can't."},
- {topic:"apple",when:"yesterday",date:"Tuesday, December 15, 2026",
+ {topic:"tech",when:"yesterday",date:"Tuesday, December 15, 2026",
   head:"Ordering from Apple for Dec. 24? The free U.S. delivery cutoff is Dec. 22",
   why:"Apple posted its holiday shipping deadlines: in the U.S., order by December 22 for free delivery of in-stock items by December 24. The catch is in the fine print — December 24 delivery only applies to items listed in stock on Apple's website, and deadlines differ by country (Canada and Mexico are Dec. 21, the U.K. is midday Dec. 23). Why it matters: if a gift is coming from Apple, the real deadline isn't Christmas Eve, it's the 22nd — and only if the exact model you want is in stock.",
   source:"MacRumors, Dec. 15, 2026",url:"https://www.macrumors.com/2026/12/15/apple-shares-holiday-shipping-deadlines/",
@@ -2505,15 +2698,81 @@ function digestCard(d){
     +"<h3>"+esc(d.head)+'</h3><p class="why">'+esc(d.why).replace(" Why it matters:"," <strong>Why it matters:</strong>")+"</p>"
     +'<p class="source">'+source+"</p></article>";
 }
-var FEED_GROUPS=[["today","Today"],["yesterday","Tuesday, Dec. 15"]];
-function groupedFeed(items,cols){
-  return FEED_GROUPS.map(function(g){
-    var inGroup=items.filter(function(d){return d.when===g[0]});
-    if(!inGroup.length)return "";
-    return '<div class="feed-group"><h3 class="feed-label">'+g[1]+'</h3>'
-      +'<div class="grid '+cols+'">'+inGroup.map(digestCard).join("")+"</div></div>";
-  }).join("");
+/* Edition dates drive everything — news, Author's Guide, game,
+   and tools alike: content dated today shows as today. In the
+   specific tabs (Tech, Smart Home, Theme Parks, Toolbox),
+   yesterday and the day before also show in full; only days
+   older than that sit behind a Show choice. On Overview the
+   earlier edition still waits behind the Yesterday chooser.
+   If nothing is dated today, today just says Looping, with a
+   "coming soon" line under it so it never reads as loading.
+   Each new edition updates EDITION_ISO (or stamps iso on its
+   stories and its new tools) and the page re-sorts itself by
+   the reader's date. */
+var EDITION_ISO="2026-12-15";
+function isoOf(d){return d.iso||EDITION_ISO}
+function pad2(n){return (n<10?"0":"")+n}
+function todayISO(offset){var d=new Date();d.setDate(d.getDate()-(offset||0));
+  return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
+function fmtISO(iso,opts){var q=iso.split("-");
+  try{return new Date(+q[0],+q[1]-1,+q[2]).toLocaleDateString(undefined,opts)}catch(e){return iso}}
+function editionRelDays(){var q=EDITION_ISO.split("-");
+  var ed=new Date(+q[0],+q[1]-1,+q[2]);var now=new Date();
+  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  return Math.round((today-ed)/86400000)}
+function dayLabelFor(iso){
+  if(iso===todayISO())return "Today";
+  var date=fmtISO(iso,{weekday:"long",month:"short",day:"numeric"});
+  return iso===todayISO(1)?"Yesterday \u00b7 "+date:date;
 }
+function loopingAnim(small){
+  var d="M2 46 H36 C50 46 58 42 64 32 C72 18 64 4 50 4 C36 4 28 18 36 32 C42 42 52 46 66 46 H94";
+  /* The car keeps going past the drawing, along the line under
+     the word, and finishes at the end of "Looping". */
+  var m=d.replace("H94",small?"H220":"H237");
+  return '<span class="looping-anim" aria-hidden="true"><svg viewBox="0 0 96 56" focusable="false">'
+    +'<path class="looping-track" d="'+d+'"/>'
+    +'<circle class="looping-car2" r="3.5"><animateMotion dur="3.4s" begin="-0.22s" repeatCount="indefinite" path="'+m+'"/></circle>'
+    +'<circle class="looping-car" r="5"><animateMotion dur="3.4s" repeatCount="indefinite" path="'+m+'"/></circle>'
+    +'</svg></span>';
+}
+function loopingLine(small){
+  return '<p class="looping'+(small?" looping-small":"")+'">'+loopingAnim(small)
+    +'<span>Looping</span></p>';
+}
+function groupedFeed(items,cols){
+  var byISO={};
+  items.forEach(function(d){var k=isoOf(d);(byISO[k]=byISO[k]||[]).push(d)});
+  var isos=Object.keys(byISO).sort().reverse();
+  var html="";
+  if(isos.indexOf(todayISO())<0)
+    html+='<div class="feed-group"><h3 class="feed-label">Today</h3>'
+      +loopingLine(true)
+      +'<p class="looping-note">Coming soon.</p></div>';
+  html+=isos.map(function(iso){
+    var grid='<div class="grid '+cols+'">'+byISO[iso].map(digestCard).join("")+"</div>";
+    /* In a specific tab, yesterday and the day before show all
+       their news right away; only days before that hide behind
+       Show. (ISO dates compare correctly as strings.) */
+    if(iso>=todayISO(2))
+      return '<div class="feed-group"><h3 class="feed-label">'
+        +(iso===todayISO()?"Today":dayLabelFor(iso))+"</h3>"+grid+"</div>";
+    return '<div class="feed-group"><div class="feed-group-head">'
+      +'<h3 class="feed-label">'+dayLabelFor(iso)+"</h3>"
+      +'<button type="button" class="btn ghost small" data-feed-toggle aria-expanded="false">Show</button></div>'
+      +'<div data-feed-body hidden>'+grid+"</div></div>";
+  }).join("");
+  return html;
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-feed-toggle]"):null;
+  if(!b)return;
+  var body=b.closest(".feed-group").querySelector("[data-feed-body]");
+  var open=body.hidden;
+  body.hidden=!open;
+  b.setAttribute("aria-expanded",String(open));
+  b.textContent=open?"Hide":"Show";
+});
 /* Feed footer: Load more keeps revealing more. At the end of the
    finite edition list the state stays open-ended — news is never
    finished, so it never claims the reader is done; more is simply
@@ -2537,6 +2796,7 @@ function feedFoot(el,shownCount,total,onMore,endSub,endHead){
    scrolling up, no swapping the page. Each archive day carries
    that day's playable Daily Loop as practice. */
 var archiveOpen={yesterday:false};
+var ARCHIVE_HEADING="Yesterday \u2014 Tuesday, Dec. 15";
 var DAY_OFFSET={today:0,yesterday:1};
 var DAY_LABEL={today:"Today",yesterday:"Yesterday"};
 function dayDate(day){var d=new Date();d.setDate(d.getDate()-DAY_OFFSET[day]);return d}
@@ -2559,7 +2819,7 @@ function renderArchiveDay(day){
   if(!section)return;
   section.hidden=!archiveOpen[day];
   if(!archiveOpen[day])return;
-  $('[data-archive-h="'+day+'"]').textContent="Yesterday\u2019s Daily Loop \u2014 practice";
+  $('[data-archive-h="'+day+'"]').textContent=ARCHIVE_HEADING;
   /* That day's Daily Loop, built once and kept (closing and
      reopening the day keeps the game where it was). */
   var mount=$('[data-archive-game="'+day+'"]');
@@ -2584,24 +2844,65 @@ function setArchiveDay(day,open){
   syncDayUI();
   renderArchive();
   $("#archive-status").textContent=archiveOpen.yesterday
-    ?"Showing yesterday\u2019s Daily Loop game below the day chooser, as practice. Today\u2019s page above is unchanged."
-    :"Earlier days closed. Showing today only.";
+    ?"Showing the earlier edition below the chooser: its news, Author\u2019s Guide, tools, and the Daily Loop game. Today above is unchanged."
+    :"Earlier edition closed. Showing today only.";
 }
-var TOPIC_PAGE={apple:"apple",matter:"smart-home",parks:"theme-parks",
+var TOPIC_PAGE={tech:"tech",matter:"smart-home",parks:"theme-parks",
   deals:"deals",auto:"automations"};
-var TOPIC_PAGE_LABEL={apple:"Apple",matter:"Smart Home",parks:"Theme Parks",
+var TOPIC_PAGE_LABEL={tech:"Tech",matter:"Smart Home",parks:"Theme Parks",
   deals:"Deals",auto:"Toolbox"};
+/* See all news: every story from the reader's chosen topics,
+   together in one feed, newest day first. Today still says
+   Looping until today's stories land; earlier days are open
+   here because pressing See all was the choice to see them. */
+function renderNewsAll(){
+  var mount=$("#news-all");if(!mount)return;
+  var chosen=TOPICS.filter(function(t){return activeTopics[t.id]});
+  var items=DIGEST.filter(function(d){return activeTopics[d.topic]});
+  $("#news-all-lede").textContent=chosen.length
+    ?"All your chosen topics together: "
+      +chosen.map(function(t){return t.label}).join(", ")+"."
+    :"Every story from the topics you chose, together in one place.";
+  var byISO={};
+  items.forEach(function(d){var k=isoOf(d);(byISO[k]=byISO[k]||[]).push(d)});
+  var isos=Object.keys(byISO).sort().reverse();
+  var html="";
+  if(items.length&&isos.indexOf(todayISO())<0)
+    html+='<div class="feed-group"><h3 class="feed-label">Today</h3>'
+      +loopingLine(false)
+      +'<p class="looping-note">Today\u2019s news is coming soon.</p></div>';
+  html+=isos.map(function(iso){
+    return '<div class="feed-group"><h3 class="feed-label">'
+      +(iso===todayISO()?"Today":dayLabelFor(iso))+"</h3>"
+      +'<div class="grid c3">'+byISO[iso].map(digestCard).join("")+"</div></div>";
+  }).join("");
+  if(activeTopics.deals)
+    html+='<div class="overview-seeall"><p>Deals are live daily:</p>'
+      +'<button class="btn ghost small" type="button" data-goto="deals">See today\u2019s deals &rarr;</button></div>';
+  if(items.length)
+    html+='<div class="feed-foot"><p class="more-on-way">More stories on the way</p></div>';
+  mount.innerHTML=html;
+  var empty=$("#news-all-empty");
+  empty.classList.toggle("show",items.length===0);
+  if(items.length===0){
+    $("#news-all-empty-h").textContent=chosen.length===0
+      ?"No topics selected":"No stories for your topics";
+    $("#news-all-empty-p").textContent=chosen.length===0
+      ?"Turn at least one topic back on in Preferences to see the news."
+      :"None of these stories match the topics you picked. Add another topic in Preferences to see them.";
+  }
+}
 function renderDigest(){
   /* Overview is a front page: the top three stories in full
      (filtered to the reader's topics), then the rest of the
-     edition as one-line teasers that open their section — Apple,
+     edition as one-line teasers that open their section — Tech,
      Smart Home, Theme Parks, or Toolbox — where every story
      still lives in full. Earlier days render separately, inline
      at the bottom chooser. Section pages keep their grouped feed. */
   syncDayUI();
   renderArchive();
-  var editionDay=DIGEST.some(function(d){return d.when==="today"})?"today":"yesterday";
-  var shown=DIGEST.filter(function(d){return d.when===editionDay&&activeTopics[d.topic]});
+  var latestISO=DIGEST.reduce(function(m,d){return isoOf(d)>m?isoOf(d):m},"");
+  var shown=DIGEST.filter(function(d){return isoOf(d)===latestISO&&activeTopics[d.topic]});
   var visible=shown.slice(0,3);
   var rest=shown.slice(3);
   $("#digest-grid").innerHTML=visible.length
@@ -2612,12 +2913,13 @@ function renderDigest(){
     $("#digest-empty-h").textContent=n===0?"No topics selected":"No stories for your topics";
     $("#digest-empty-p").textContent=n===0
       ?"Turn at least one topic back on in Preferences to see the news."
-      :"None of yesterday's stories match the topics you picked. Add another topic in Preferences to see them.";
+      :"None of these stories match the topics you picked. Add another topic in Preferences to see them.";
   }
   var more=$("#digest-more");
   if(rest.length){
     more.innerHTML='<div class="more-stories">'
-      +'<div class="more-stories-head"><h3>More stories</h3></div>'
+      +'<div class="more-stories-head"><h3>More stories</h3>'
+      +'<button class="btn ghost small see-all" type="button" data-goto="news" aria-label="See all news from your chosen topics">See all &rarr;</button></div>'
       +rest.map(function(d){
         var t=topicById[d.topic];
         return '<button type="button" class="more-story" data-goto="'+TOPIC_PAGE[d.topic]+'">'
@@ -2628,14 +2930,16 @@ function renderDigest(){
       }).join("")+"</div>";
   }else if(shown.length){
     more.innerHTML='<div class="overview-seeall"><p>Full stories:</p>'
-      +["apple","smart-home","theme-parks","automations"].map(function(page){
-        var label={apple:"Apple","smart-home":"Smart Home","theme-parks":"Theme Parks",automations:"Toolbox"}[page];
+      +'<button class="btn ghost small" type="button" data-goto="news">All your news &rarr;</button>'
+      +["tech","smart-home","theme-parks","automations"].map(function(page){
+        var label={tech:"Tech","smart-home":"Smart Home","theme-parks":"Theme Parks",automations:"Toolbox"}[page];
         return '<button class="btn ghost small" type="button" data-goto="'+page+'">'+label+"</button>";
       }).join("")+"</div>";
   }else{
     more.innerHTML="";
   }
   $("#picker-count").textContent=n+" of "+TOPICS.length+" topics on";
+  renderNewsAll();
   $$("[data-digest-topic]").forEach(function(el){
     var topic=el.getAttribute("data-digest-topic");
     var items=DIGEST.filter(function(d){return d.topic===topic});
@@ -2660,11 +2964,13 @@ function finishTopicPicker(skip){
   $("#topics-status").textContent=skip
     ?"Showing everything. You can change your topics anytime in Preferences."
     :"Topics saved. You can change them anytime in Preferences.";
-  $("#digest-h").focus({preventScroll:true});
+  $("#today-h").focus({preventScroll:true});
 }
 $("#topics-done").addEventListener("click",function(){finishTopicPicker(false)});
 $("#topics-skip").addEventListener("click",function(){finishTopicPicker(true)});
 $("#digest-open-prefs").addEventListener("click",function(){$("#prefs-btn").click()});
+$("#news-open-prefs").addEventListener("click",function(){$("#prefs-btn").click()});
+$("#news-empty-prefs").addEventListener("click",function(){$("#prefs-btn").click()});
 $$("[data-digest-day]").forEach(function(b){
   b.addEventListener("click",function(){setArchiveDay(b.getAttribute("data-digest-day"))});
 });
@@ -2676,6 +2982,35 @@ $$("[data-archive-close]").forEach(function(b){
     if(btn)btn.focus({preventScroll:true});
   });
 });
+/* Sort the edition by the reader's date. Dated today: the news and
+   Author's Guide lead Overview as today's. Dated yesterday or
+   earlier: today just says Looping, and the whole edition waits at
+   the bottom until the reader scrolls down and chooses it. */
+function applyEditionLayout(){
+  var rel=editionRelDays();
+  var editionDate=fmtISO(EDITION_ISO,{weekday:"long",month:"short",day:"numeric"});
+  var digest=$("#digest"),guide=$("#authors-guide"),today=$("#today"),
+      chooser=$("#day-chooser"),chooserSub=chooser.querySelector(".day-chooser>p"),
+      yBtn=$('[data-digest-day="yesterday"]');
+  if(rel===0){
+    today.hidden=true;
+    today.parentNode.insertBefore(digest,today.nextSibling);
+    chooser.parentNode.insertBefore(guide,chooser);
+    $("#digest-h").textContent="Today\u2019s news";
+    digest.querySelector(".sec-sub").textContent=editionDate+" \u2014 the top three stories.";
+    chooserSub.textContent="Open yesterday\u2019s Daily Loop as practice. Today stays as it is.";
+    ARCHIVE_HEADING="Yesterday \u2014 "+fmtISO(todayISO(1),{weekday:"long",month:"short",day:"numeric"});
+  }else{
+    $("#digest-h").textContent=rel===1?"Yesterday\u2019s news":"News from "+editionDate;
+    $("#day-chooser-h").textContent=rel===1?"Yesterday":editionDate;
+    chooserSub.textContent=editionDate+" \u2014 the news, Author\u2019s Guide, tools, and Daily Loop game. Open it only if you want it.";
+    yBtn.childNodes[0].textContent=rel===1?"Yesterday":editionDate;
+    yBtn.querySelector(".day-date").textContent=
+      fmtISO(EDITION_ISO,{weekday:"short",month:"short",day:"numeric"});
+    ARCHIVE_HEADING=(rel===1?"Yesterday \u2014 ":"")+editionDate;
+  }
+}
+applyEditionLayout();
 applyTopicPickerVisibility();
 renderChips(); renderDigest();
 
@@ -2688,8 +3023,16 @@ var GUIDES=[
    +"<ul><li><strong>Matter over Wi-Fi:</strong> speaks Matter, travels on your normal Wi-Fi. Needs a Matter controller, no border router.</li>"
    +"<li><strong>Matter over Thread:</strong> speaks Matter, travels on Thread. Needs a Matter controller <em>and</em> a Thread border router to bridge Thread to your home network.</li>"
    +"<li><strong>The controller</strong> (Apple TV/HomePod, Echo, Nest Hub, SmartThings hub) is the brain that runs automations and lets you control things away from home.</li></ul>",
-  take:"Shopping rule: find 'Matter' for compatibility, then check whether it rides Wi-Fi or Thread — that second word decides what else you need. The Matter checker on the Smart Home page does this for you."},
- {topic:"apple",title:"Setting up Apple Home without the headache",
+  take:"Shopping rule: find 'Matter' for compatibility, then check whether it rides Wi-Fi or Thread — that second word decides what else you need. The Matter checker in the Toolbox does this for you."},
+ {topic:"tech",title:"How to read a tech announcement without getting fooled",
+  deck:"Separate what shipped, what's only promised, and what it actually costs.",
+  body:"<p>Every tech announcement — a phone, an app feature, an AI tool, a game — mixes three different things together. Pull them apart before you get excited:</p>"
+   +"<ul><li><strong>Shipped vs. promised:</strong> 'available today' and 'coming later this year' are not the same announcement. The promised half can slip, shrink, or quietly disappear.</li>"
+   +"<li><strong>The real price:</strong> check whether the headline number needs a subscription, a hub, a newer device, or the expensive model. The catch is usually in the fine print, not the keynote.</li>"
+   +"<li><strong>Who it's for:</strong> a feature built for creators, businesses, or one brand's newest hardware may do nothing for the device already in your pocket.</li>"
+   +"<li><strong>What changes for you:</strong> if nothing you own or pay for changes, it's interesting news, not a reason to buy anything.</li></ul>",
+  take:"Read announcements in that order — shipped, priced, for whom, so what — and the hype mostly sorts itself out."},
+ {topic:"matter",title:"Setting up Apple Home without the headache",
   deck:"Hub first, rooms second, devices third — in that order, every time.",
   body:"<p>Most Apple Home frustration comes from adding devices before the foundation exists. The order that works:</p>"
    +"<ul><li><strong>Pick a home hub:</strong> an Apple TV 4K (2nd gen or newer) or HomePod/HomePod mini. It runs automations, enables control away from home, and doubles as a Thread border router.</li>"
@@ -3108,14 +3451,35 @@ runMatter();
    versions live in Apple's Shortcuts Gallery — cards link to
    Apple's Gallery guide and give the search term plus honest
    build-it-yourself steps, never an unverified install link), and
-   tools like the Matter checker. Search and filters run across
-   all three types, and every card is labeled with its type. */
+   tools like the Matter checker. The type filter runs across
+   all three types, and every card is labeled with its type;
+   finding one by name is the site Search's job, not a second
+   search box here.
+   Tools are dated like the news — new ones each day. Every item
+   below without an iso stamp is from Tuesday, Dec. 15, 2026;
+   each new day's tools are added with iso set to that day
+   (iso:"2026-12-16"). Only tools dated today show as today's:
+   if none are, today just says Looping with "New tools are
+   coming soon" under it. In the Toolbox, yesterday's and the
+   day before's tools show in full; only older days wait behind
+   a Show button (Overview keeps its Yesterday chooser).
+   But tools are for coming back to, so the date feed is only
+   the "Newest" browse order: A–Z and By topic show the whole
+   library at once with nothing hidden, every card can be
+   pinned, and pinned + recently used tools collect in the
+   Your tools shelf at the top. Pins/recents are saved on the
+   reader's device keyed by title — keep titles unique, and
+   don't rename one lightly or its pin is orphaned. New daily
+   items need no extra fields: they join every browse order
+   and the shelf automatically. */
 var LIB_TYPE_LABEL={idea:"Automation idea",shortcut:"Shortcut link",tool:"Tool"};
+var LIB_DEFAULT_ISO="2026-12-15";
+function libISO(x){return x.iso||LIB_DEFAULT_ISO}
 var SHORTCUTS_GALLERY_GUIDE="https://support.apple.com/en-ph/guide/shortcuts/apdd018638ca/10.0/ios/27";
 var LIB=[
  {type:"tool",kind:"Smart Home",title:"Matter checker: “Will it work in my house?”",diff:"2 minutes",needs:"The exact product name",
   blurb:"Type the exact name of what you're planning to buy — Aqara Door and Window Sensor P2, not just “a sensor” — and find out whether that specific model needs a Matter controller, a Thread border router, its own hub, or nothing new.",
-  action:{label:"Open the Matter checker",goto:"smart-home",target:"m-product"},
+  action:{label:"Open the Matter checker",goto:"automations",target:"m-product"},
   steps:["Type the exact product name.","Pick your app and what you already own.","Read the answer for that specific model."]},
  {type:"shortcut",kind:"Shortcuts",title:"Morning launch button",diff:"Easy",needs:"iPhone · Shortcuts app",gallery:"morning routine",
   blurb:"One home-screen button: weather, first class or meeting, and your commute — read aloud while you get ready.",
@@ -3155,60 +3519,328 @@ var LIB=[
   blurb:"'Desk lamp' works with voice assistants. 'Smart Bulb 3 (Living Room)' starts arguments with Siri.",
   steps:["Rename to room + thing: 'Kitchen ceiling', 'Desk lamp'.","Avoid names that sound like commands or other devices.","Test each name out loud once."]}
 ];
-var libFilter="All",libLimit=6;
+var libFilter="All";
+var libMode="newest"; /* newest (daily feed) | az | topic */
+/* Days older than the day before yesterday stay closed until
+   chosen, like the section feeds; opening one (or Load more
+   inside it) survives re-renders. */
+var libGroupOpen={},libGroupLimit={};
+/* Pinned + recently used, saved on this device like Preferences.
+   Titles are the keys; stale titles (a tool removed or renamed)
+   are dropped on load so the shelf never shows a ghost. */
+var LIB_STORE_KEY="matterloop-toolbox";
+function libByTitle(title){
+  for(var i=0;i<LIB.length;i++)if(LIB[i].title===title)return LIB[i];
+  return null;
+}
+var libStore=(function(){
+  var s={pins:[],recent:[]};
+  try{
+    var saved=JSON.parse(localStorage.getItem(LIB_STORE_KEY)||"{}");
+    if(Array.isArray(saved.pins))s.pins=saved.pins.filter(function(t){return !!libByTitle(t)});
+    if(Array.isArray(saved.recent))s.recent=saved.recent.filter(function(t){return !!libByTitle(t)}).slice(0,8);
+  }catch(e){}
+  return s;
+})();
+function saveLibStore(){
+  try{localStorage.setItem(LIB_STORE_KEY,JSON.stringify(libStore))}catch(e){}
+}
+function isPinned(title){return libStore.pins.indexOf(title)>-1}
+function noteLibUse(title,fromShelf){
+  if(!libByTitle(title))return;
+  libStore.recent=[title].concat(libStore.recent.filter(function(t){return t!==title})).slice(0,8);
+  saveLibStore();
+  /* Reordering the shelf under the reader's finger helps nobody;
+     a use that started in the shelf shows next time it renders. */
+  if(!fromShelf)renderLibShelf();
+}
+var shelfOpen={},shelfStepsOpen={};
+function shelfRow(x){
+  var open=!!shelfOpen[x.title];
+  return '<div class="shelf-item" data-lib-title="'+esc(x.title)+'">'
+    +'<div class="shelf-row">'+pinBtn(x)
+    +'<button type="button" class="shelf-main" data-shelf-toggle="'+esc(x.title)
+    +'" aria-expanded="'+open+'"><span class="shelf-text">'
+    +'<span class="shelf-title">'+esc(x.title)+"</span>"
+    +'<span class="shelf-sub">'+esc(LIB_TYPE_LABEL[x.type]||x.kind)+" · "+esc(x.kind)
+    +" · "+esc(fmtISO(libISO(x),{month:"short",day:"numeric",year:"numeric"}))+"</span></span>"
+    +'<span class="shelf-chev" aria-hidden="true">›</span></button></div>'
+    +'<div class="shelf-body"'+(open?"":" hidden")+"><p>"+esc(x.blurb)+"</p>"
+    +'<div class="meta"><span class="pill">'+esc(x.diff)+'</span><span class="pill">Needs: '+esc(x.needs)+"</span></div>"
+    +libFoot(x,!!shelfStepsOpen[x.title])+"</div></div>";
+}
+function renderLibShelf(){
+  var host=$("#lib-shelf");if(!host)return;
+  var pinned=libStore.pins.map(libByTitle).filter(Boolean);
+  var recent=libStore.recent.map(libByTitle).filter(function(x){
+    return x&&!isPinned(x.title)}).slice(0,6);
+  if(!pinned.length&&!recent.length){host.innerHTML="";return}
+  /* Keep focus on the same control across the re-render (pinning
+     moves a row between groups; the button itself is recreated). */
+  var ae=document.activeElement,focusAttr=null,focusTitle=null;
+  if(ae&&ae.closest&&ae.closest("#lib-shelf")){
+    if(ae.hasAttribute("data-lib-pin")){focusAttr="data-lib-pin";focusTitle=ae.getAttribute("data-lib-pin")}
+    else if(ae.hasAttribute("data-shelf-toggle")){focusAttr="data-shelf-toggle";focusTitle=ae.getAttribute("data-shelf-toggle")}
+  }
+  host.innerHTML='<div class="lib-shelf"><div class="shelf-head">'
+    +'<h3 id="lib-shelf-h" tabindex="-1">Your tools</h3>'
+    +'<span class="shelf-note">Pinned and recently used — always here, however old they get</span></div>'
+    +'<div class="shelf-box">'
+    +(pinned.length?'<p class="shelf-group-label">Pinned</p>'+pinned.map(shelfRow).join(""):"")
+    +(recent.length?'<p class="shelf-group-label">Recently used</p>'+recent.map(shelfRow).join(""):"")
+    +"</div></div>";
+  if(focusAttr){
+    var target=null;
+    $$("#lib-shelf ["+focusAttr+"]").forEach(function(b){
+      if(b.getAttribute(focusAttr)===focusTitle)target=b});
+    (target||$("#lib-shelf-h")).focus({preventScroll:true});
+  }
+}
+/* Pin, shelf expand, and "used it" tracking, delegated once:
+   cards live on Overview and in the Yesterday panel too, and
+   pinning or using a tool anywhere feeds the same shelf. */
+document.addEventListener("click",function(e){
+  var pin=e.target.closest?e.target.closest("[data-lib-pin]"):null;
+  if(pin){
+    var title=pin.getAttribute("data-lib-pin");
+    if(isPinned(title))libStore.pins=libStore.pins.filter(function(t){return t!==title});
+    else libStore.pins.push(title);
+    saveLibStore();
+    /* Sync every pin button for this tool in place — re-rendering
+       the feed would collapse open steps and lose scroll. */
+    $$("[data-lib-pin]").forEach(function(b){
+      if(b.getAttribute("data-lib-pin")!==title)return;
+      var now=isPinned(title);
+      b.setAttribute("aria-pressed",now);
+      b.setAttribute("aria-label",(now?"Unpin ":"Pin ")+title+(now?"":" so it stays at the top of the Toolbox"));
+      b.setAttribute("title",now?"Pinned — tap to unpin":"Pin to Your tools");
+    });
+    renderLibShelf();
+    return;
+  }
+  var toggle=e.target.closest?e.target.closest("[data-shelf-toggle]"):null;
+  if(toggle){
+    var t=toggle.getAttribute("data-shelf-toggle");
+    shelfOpen[t]=!shelfOpen[t];
+    if(shelfOpen[t])noteLibUse(t,true);
+    renderLibShelf();
+    return;
+  }
+  var action=e.target.closest?e.target.closest("[data-lib-title] [data-goto]"):null;
+  if(action){
+    var holder=action.closest("[data-lib-title]");
+    noteLibUse(holder.getAttribute("data-lib-title"),
+      !!action.closest("#lib-shelf"));
+  }
+});
+document.addEventListener("toggle",function(e){
+  var d=e.target;
+  if(!d.classList||!d.classList.contains("steps"))return;
+  var holder=d.closest?d.closest("[data-lib-title]"):null;
+  if(!holder)return;
+  var title=holder.getAttribute("data-lib-title");
+  var inShelf=!!d.closest("#lib-shelf");
+  if(inShelf)shelfStepsOpen[title]=d.open;
+  if(d.open)noteLibUse(title,inShelf);
+},true);
 function renderLibFilters(){
   var types=[{id:"All",label:"All"},{id:"idea",label:"Automation ideas"},
     {id:"shortcut",label:"Shortcut links"},{id:"tool",label:"Tools"}];
   $("#lib-filters").innerHTML=types.map(function(t){
     return '<button type="button" class="fchip" data-k="'+t.id+'" aria-pressed="'+(libFilter===t.id)+'">'+t.label+"</button>"}).join("");
   $$("#lib-filters .fchip").forEach(function(b){b.addEventListener("click",function(){
-    libFilter=b.getAttribute("data-k");libLimit=6;renderLibFilters();renderLib()})});
+    libFilter=b.getAttribute("data-k");renderLibFilters();renderLib()})});
 }
-function libCard(x){
-  var typeLabel=LIB_TYPE_LABEL[x.type]||x.kind;
-  var foot="";
+function renderLibModes(){
+  var modes=[{id:"newest",label:"Newest"},{id:"az",label:"A–Z"},{id:"topic",label:"By topic"}];
+  $("#lib-modes").innerHTML=modes.map(function(m){
+    return '<button type="button" class="fchip mode" data-m="'+m.id+'" aria-pressed="'+(libMode===m.id)+'">'+m.label+"</button>"}).join("");
+  $$("#lib-modes .fchip").forEach(function(b){b.addEventListener("click",function(){
+    libMode=b.getAttribute("data-m");renderLibModes();renderLib()})});
+}
+/* The usable part of a library item — its action button or its
+   setup steps — shared by the card and the Your tools shelf row,
+   so a returning reader can reuse a tool right from the shelf. */
+function libFoot(x,stepsOpen){
   if(x.type==="tool"&&x.action){
-    foot='<div class="tool-actions"><button class="btn small" type="button" data-goto="'+esc(x.action.goto)
+    return '<div class="tool-actions"><button class="btn small" type="button" data-goto="'+esc(x.action.goto)
       +'" data-goto-target="'+esc(x.action.target)+'">'+esc(x.action.label)+"</button></div>";
-  }else{
-    var steps=(x.steps||[]).slice();
-    if(x.type==="shortcut"&&x.gallery)
-      steps.unshift("Ready-made route: open Shortcuts → Gallery, search “"+x.gallery+"”, and tap Add Shortcut. Or build it yourself:");
-    foot='<details class="steps"><summary>'+(x.type==="shortcut"?"Get it / build it":"How to set it up")+"</summary><ol>"
-      +steps.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ol>"
-      +(x.type==="shortcut"
-        ? '<p style="margin-top:10px"><a href="'+SHORTCUTS_GALLERY_GUIDE+'" target="_blank" rel="noopener">Apple&rsquo;s guide to finding shortcuts in the Gallery &#8599;</a></p>'
-        : "")
-      +"</details>";
   }
-  return '<article class="card lib-card"><p class="cat" style="color:var(--topic-auto)">'
-    +'<span class="dot" style="background:var(--topic-auto)"></span>'+esc(typeLabel)+" · "+esc(x.kind)+"</p>"
+  var steps=(x.steps||[]).slice();
+  if(x.type==="shortcut"&&x.gallery)
+    steps.unshift("Ready-made route: open Shortcuts → Gallery, search “"+x.gallery+"”, and tap Add Shortcut. Or build it yourself:");
+  return '<details class="steps"'+(stepsOpen?" open":"")+'><summary>'+(x.type==="shortcut"?"Get it / build it":"How to set it up")+"</summary><ol>"
+    +steps.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ol>"
+    +(x.type==="shortcut"
+      ? '<p style="margin-top:10px"><a href="'+SHORTCUTS_GALLERY_GUIDE+'" target="_blank" rel="noopener">Apple&rsquo;s guide to finding shortcuts in the Gallery &#8599;</a></p>'
+      : "")
+    +"</details>";
+}
+function pinBtn(x){
+  var pinned=isPinned(x.title);
+  return '<button type="button" class="pin-btn" data-lib-pin="'+esc(x.title)
+    +'" aria-pressed="'+pinned+'" aria-label="'+(pinned?"Unpin ":"Pin ")+esc(x.title)
+    +(pinned?"":" so it stays at the top of the Toolbox")
+    +'" title="'+(pinned?"Pinned — tap to unpin":"Pin to Your tools")+'">'
+    +'<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg></button>';
+}
+function libCard(x,showDate){
+  var typeLabel=LIB_TYPE_LABEL[x.type]||x.kind;
+  return '<article class="card lib-card" data-lib-title="'+esc(x.title)+'">'+pinBtn(x)
+    +'<p class="cat" style="color:var(--topic-auto)">'
+    +'<span class="dot" style="background:var(--topic-auto)"></span>'+esc(typeLabel)+" · "+esc(x.kind)
+    +(showDate?" · "+esc(fmtISO(libISO(x),{month:"short",day:"numeric",year:"numeric"})):"")+"</p>"
     +"<h3>"+esc(x.title)+"</h3><p>"+esc(x.blurb)+"</p>"
     +'<div class="meta"><span class="pill">'+esc(x.diff)+'</span><span class="pill">Needs: '+esc(x.needs)+"</span></div>"
-    +foot+"</article>";
+    +libFoot(x)+"</article>";
 }
+function libLoopingHTML(){
+  return loopingLine(false)
+    +'<p class="looping-note">New tools are coming soon.</p>';
+}
+function libSortKey(x){return x.title.replace(/^[^A-Za-z0-9]+/,"").toLowerCase()}
 function renderLib(){
-  var q=$("#lib-search").value.trim().toLowerCase();
+  /* No search box here — the site Search up top covers the library.
+     Finding an old tool is the type filter, the browse order
+     (Newest / A–Z / By topic), and the Your tools shelf. */
+  renderLibShelf();
   var shown=LIB.filter(function(x){
-    if(libFilter!=="All"&&x.type!==libFilter)return false;
-    if(!q)return true;
-    return (x.title+" "+x.blurb+" "+x.needs+" "+x.kind+" "+(LIB_TYPE_LABEL[x.type]||"")
-      +" "+(x.gallery||"")+" "+(x.steps||[]).join(" ")).toLowerCase().indexOf(q)>-1;
+    return libFilter==="All"||x.type===libFilter;
   });
-  $("#lib-grid").innerHTML=shown.slice(0,libLimit).map(libCard).join("");
   $("#lib-empty").classList.toggle("show",shown.length===0);
-  feedFoot($("#lib-feed-foot"),Math.min(libLimit,shown.length),shown.length,function(){
-    libLimit+=6;renderLib();
-  },"New ideas, shortcuts, and tools join the library as they are tested.");
+  var typeName={idea:"automation ideas",shortcut:"Shortcut links",tool:"tools"}[libFilter];
+  $("#lib-count").textContent=libFilter==="All"
+    ?LIB.length+" in the library — every one stays findable, however old it gets."
+    :"Showing "+shown.length+" of "+LIB.length+" in the library — "+typeName+" only.";
+  /* A–Z and By topic are the permanent library: everything ever
+     added, in one open list with dates on the cards — no closed
+     days, no Load more, nothing to dig for. */
+  if(libMode==="az"){
+    var byLetter={};
+    shown.slice().sort(function(a,b){
+      return libSortKey(a)<libSortKey(b)?-1:libSortKey(a)>libSortKey(b)?1:0;
+    }).forEach(function(x){
+      var letter=libSortKey(x).charAt(0).toUpperCase();
+      if(letter<"A"||letter>"Z")letter="#";
+      (byLetter[letter]=byLetter[letter]||[]).push(x);
+    });
+    $("#lib-groups").innerHTML=Object.keys(byLetter).sort().map(function(letter){
+      return '<div class="feed-group"><h3 class="feed-label">'+letter+"</h3>"
+        +'<div class="grid c3">'+byLetter[letter].map(function(x){return libCard(x,true)}).join("")+"</div></div>";
+    }).join("");
+    return;
+  }
+  if(libMode==="topic"){
+    var byKind={};
+    shown.forEach(function(x){(byKind[x.kind]=byKind[x.kind]||[]).push(x)});
+    $("#lib-groups").innerHTML=Object.keys(byKind).sort(function(a,b){
+      return byKind[b].length-byKind[a].length||(a<b?-1:1);
+    }).map(function(kind){
+      var items=byKind[kind].slice().sort(function(a,b){
+        return libISO(b)<libISO(a)?-1:libISO(b)>libISO(a)?1:
+          (libSortKey(a)<libSortKey(b)?-1:1)});
+      return '<div class="feed-group"><h3 class="feed-label">'+esc(kind)
+        +" · "+items.length+"</h3>"
+        +'<div class="grid c3">'+items.map(function(x){return libCard(x,true)}).join("")+"</div></div>";
+    }).join("");
+    return;
+  }
+  /* Filtering is a deliberate hunt through the whole
+     library, so results are one flat, dated list — no Looping
+     line and no closed days in the way. Browsing is by day:
+     today first (Looping until today's new tools are ready),
+     then yesterday and the day before in full, and only older
+     days behind Show. */
+  if(libFilter!=="All"){
+    var flat=shown.slice().sort(function(a,b){
+      return libISO(b)<libISO(a)?-1:libISO(b)>libISO(a)?1:
+        (libSortKey(a)<libSortKey(b)?-1:1)});
+    $("#lib-groups").innerHTML=flat.length
+      ?'<div class="grid c3">'+flat.map(function(x){return libCard(x,true)}).join("")+"</div>":"";
+    return;
+  }
+  var byISO={};
+  LIB.forEach(function(x){var k=libISO(x);(byISO[k]=byISO[k]||[]).push(x)});
+  var today=todayISO();
+  var html='<div class="feed-group"><h3 class="feed-label">Today</h3>'
+    +(byISO[today]
+      ?'<div class="grid c3">'+byISO[today].map(function(x){return libCard(x)}).join("")+"</div>"
+      :loopingLine(true)
+        +'<p class="looping-note">New tools are coming soon.</p>')
+    +"</div>";
+  html+=Object.keys(byISO).filter(function(iso){return iso!==today}).sort().reverse()
+    .map(function(iso){
+      var items=byISO[iso];
+      /* Same rule as the section news feeds: yesterday and the
+         day before show everything right away; only older days
+         hide behind Show (and page in six at a time once open). */
+      var recent=iso>=todayISO(2);
+      var limit=recent?items.length:(libGroupLimit[iso]||6);
+      var open=recent||!!libGroupOpen[iso];
+      var foot=limit<items.length
+        ?'<div class="feed-foot"><button type="button" class="btn ghost" data-lib-more="'+iso+'">Load more</button>'
+          +'<span class="feed-end-sub">Showing '+Math.min(limit,items.length)+" of "+items.length+"</span></div>"
+        :(recent?"":'<div class="feed-foot"><p class="more-on-way">More on the way</p></div>');
+      var head=recent
+        ?'<h3 class="feed-label">'+dayLabelFor(iso)+"</h3>"
+        :'<div class="feed-group-head">'
+          +'<h3 class="feed-label">'+dayLabelFor(iso)+"</h3>"
+          +'<button type="button" class="btn ghost small" data-lib-toggle="'+iso
+          +'" aria-expanded="'+open+'">'+(open?"Hide":"Show")+"</button></div>";
+      return '<div class="feed-group">'+head
+        +'<div data-lib-body'+(open?"":" hidden")+'>'
+        +'<div class="grid c3">'+items.slice(0,limit).map(function(x){return libCard(x)}).join("")+"</div>"
+        +foot+"</div></div>";
+    }).join("");
+  $("#lib-groups").innerHTML=html;
+  $$("#lib-groups [data-lib-toggle]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var iso=b.getAttribute("data-lib-toggle");
+      libGroupOpen[iso]=!libGroupOpen[iso];
+      renderLib();
+    });
+  });
+  $$("#lib-groups [data-lib-more]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var iso=b.getAttribute("data-lib-more");
+      libGroupLimit[iso]=(libGroupLimit[iso]||6)+6;
+      renderLib();
+    });
+  });
 }
-$("#lib-search").addEventListener("input",function(){libLimit=6;renderLib()});
-renderLibFilters(); renderLib();
-/* Overview Toolbox highlights are the best three only: the checker
-   card in the markup plus these two (a Shortcut link and an
-   automation idea). The full library lives in the Toolbox tab.
-   The Daily Loop game is never a Toolbox item. */
-$("#lib-preview").innerHTML=LIB.filter(function(x){
-  return x.title.indexOf("Matter checker")!==0}).slice(0,2).map(libCard).join("");
+renderLibFilters(); renderLibModes(); renderLib();
+/* Overview shows the day's best three tools only, and only when
+   they are dated today — otherwise Looping, with yesterday's
+   three waiting in the Yesterday panel at the bottom. The full
+   library lives in the Toolbox tab. The Daily Loop game is
+   never a Toolbox item. */
+(function renderToolHighlights(){
+  var today=todayISO();
+  var todays=LIB.filter(function(x){return libISO(x)===today});
+  var body=$("#tools-overview-body"),sub=$("#tools-overview-sub");
+  if(todays.length){
+    sub.hidden=false;
+    body.innerHTML='<div class="grid c3">'
+      +todays.slice(0,3).map(function(x){return libCard(x)}).join("")+"</div>";
+  }else{
+    sub.hidden=true;
+    body.innerHTML=libLoopingHTML();
+  }
+  var earlierISOs=LIB.map(libISO).filter(function(iso){return iso<today})
+    .sort().reverse();
+  var section=$("#archive-tools");
+  if(!earlierISOs.length){section.hidden=true;return}
+  var latest=earlierISOs[0];
+  $("#archive-tools-h").textContent=latest===todayISO(1)
+    ?"Yesterday\u2019s tools"
+    :"Tools from "+fmtISO(latest,{weekday:"long",month:"short",day:"numeric"});
+  $("#archive-tools-sub").textContent=
+    fmtISO(latest,{weekday:"long",month:"short",day:"numeric"});
+  $("#archive-tools-grid").innerHTML=LIB
+    .filter(function(x){return libISO(x)===latest}).slice(0,3)
+    .map(function(x){return libCard(x)}).join("");
+})();
+
 
 /* ---------- TPT2 blueprints & play guides (side tool) ---------- */
 var TPT=[
@@ -3333,9 +3965,11 @@ var GENERIC_ACCESSORY_RE=/\b(charger|charging cable|usb cable|power strip|surge 
 function isGenericAccessory(x){
   return GENERIC_ACCESSORY_RE.test(x.title||"")&&!KNOWN_BRAND_RE.test(x.title||"");
 }
-function isAppleDeal(x){
-  return /apple/i.test(dealCategory(x))
-    ||/\b(apple|airpods|iphone|ipad|macbook|imac|homepod|airtag)\b/i.test(x.title||"");
+function isTechDeal(x){
+  /* The Tech tab shows tech deals broadly — phones, computers,
+     gaming, audio, and yes, Apple too. Smart-home deals live
+     with the Smart Home side of the feed instead. */
+  return dealCategory(x)!=="Smart home";
 }
 function activeDeals(){return LIVE_DEALS!==null?LIVE_DEALS:[]}
 function dealStatusHtml(includeExpired){
@@ -3357,10 +3991,10 @@ function dealStatusHtml(includeExpired){
   return parts.join(" · ");
 }
 function renderDealStatuses(){
-  var main=$("#deal-status"),preview=$("#deal-preview-status"),apple=$("#apple-deals-status");
+  var main=$("#deal-status"),preview=$("#deal-preview-status"),tech=$("#tech-deals-status");
   if(main)main.innerHTML=dealStatusHtml(true);
   if(preview)preview.innerHTML=dealStatusHtml(false);
-  if(apple)apple.innerHTML=dealStatusHtml(false);
+  if(tech)tech.innerHTML=dealStatusHtml(false);
 }
 function renderDealFilters(){
   /* The three shelves always show, in this order; any extra category
@@ -3439,11 +4073,11 @@ function renderDeals(){
   },"New deals arrive automatically each day.");
 }
 function renderDealHighlights(){
-  var preview=$("#deal-preview"),apple=$("#apple-deals");
+  var preview=$("#deal-preview"),tech=$("#tech-deals");
   if(!dealsFeed.loaded){
     var loading=dealEmptyCard("Loading today’s deals…","One moment — pulling in the latest feed.");
     if(preview)preview.innerHTML=loading;
-    if(apple)apple.innerHTML=loading;
+    if(tech)tech.innerHTML=loading;
     return;
   }
   if(preview){
@@ -3453,11 +4087,11 @@ function renderDealHighlights(){
         LIVE_DEALS!==null?"Check back later — the feed refreshes automatically each day."
         :"The feed couldn’t be reached just now — check back in a bit.");
   }
-  if(apple){
-    var appleDeals=activeDeals().filter(isAppleDeal);
-    apple.innerHTML=appleDeals.length
-      ?appleDeals.slice(0,4).map(dealCard).join("")
-      :dealEmptyCard("No Apple deals in today’s feed","Today’s automatic feed has no Apple picks — see All deals for everything else.");
+  if(tech){
+    var techDeals=activeDeals().filter(isTechDeal);
+    tech.innerHTML=techDeals.length
+      ?techDeals.slice(0,4).map(dealCard).join("")
+      :dealEmptyCard("No tech deals in today’s feed","Today’s automatic feed has no tech picks — see All deals for everything else.");
   }
 }
 function renderAllDeals(){
@@ -4656,6 +5290,57 @@ document.addEventListener("visibilitychange",function(){
     var day=dayNumberFor(offset);
     return COASTERS[(((day+Math.floor(day/COURSES.length))%COASTERS.length)+COASTERS.length)%COASTERS.length];
   }
+  /* Fun facts follow the topic the reader picked for the
+     questions: pick Apple and the end-of-run fun fact is an Apple
+     fact, pick Gaming and it is a gaming fact, and so on. One
+     fact per type rotates by date, like the questions. Theme
+     Parks & Tycoon uses that day's finish-coaster fact instead
+     of a bank. Settled history only, so facts stay true. */
+  var FUN_FACTS={
+   all:[
+    "Bluetooth is named for Harald Bluetooth, the king who united Denmark and Norway — and its logo combines the runes for his initials, H and B.",
+    "Wi-Fi is not short for ‘wireless fidelity.’ The name was created by a branding firm as a play on hi-fi, and it stuck.",
+    "The first website went live at CERN in 1991, when Tim Berners-Lee published a page explaining what the World Wide Web was.",
+    "Ray Tomlinson picked the @ symbol for email addresses in 1971, to separate the person from the computer their mail lived on.",
+    "In 1947, engineers working on Harvard's Mark II computer found a moth stuck in a relay and taped it into the logbook — the famous ‘first computer bug,’ even though the word was older.",
+    "The QWERTY keyboard layout dates to 1870s typewriters, long before computers — every phone keyboard still follows it."
+   ],
+   apple:[
+    "Apple's first logo, in 1976, showed Isaac Newton sitting under an apple tree. Within a year it was replaced by the bitten apple.",
+    "The App Store launched in July 2008 with about 500 apps. The iPhone had been out for a year with no way to add any.",
+    "The first iPod, in 2001, was pitched as ‘1,000 songs in your pocket’ — its 5GB hard drive really could hold about that many.",
+    "Siri arrived with the iPhone 4S in 2011, but before Apple bought it, Siri was a standalone app anyone could download.",
+    "Apple's famous 1984 Macintosh Super Bowl ad, directed by Ridley Scott, never actually showed the computer it was selling.",
+    "‘iPhone’ was originally Cisco's trademark for internet phones. Apple announced its iPhone first, then licensed the name from Cisco in 2007."
+   ],
+   ai:[
+    "The term ‘artificial intelligence’ was coined for a 1956 summer workshop at Dartmouth College — the meeting that launched AI as a field.",
+    "ELIZA, a 1960s chatbot built at MIT by Joseph Weizenbaum, mimicked a therapist by turning your statements back into questions.",
+    "In its 2016 match against Lee Sedol, AlphaGo played ‘Move 37’ — a move experts first thought was a mistake, and later called brilliant.",
+    "The perceptron, built by Frank Rosenblatt in 1958, was an early neural network machine that learned to tell shapes apart.",
+    "IBM's Deep Blue evaluated about 200 million chess positions per second during its 1997 win over Garry Kasparov.",
+    "ChatGPT reached an estimated 100 million monthly users about two months after its November 2022 launch — faster than TikTok or Instagram got there."
+   ],
+   gaming:[
+    "Mario first appeared in Donkey Kong in 1981, where he was called Jumpman — years before Super Mario Bros.",
+    "Pac-Man was Puck-Man in Japan. The name was changed for the US so vandals could not easily turn the P into an F.",
+    "The Magnavox Odyssey, the first home video game console, launched in 1972 and used plastic overlays stuck to the TV screen for its graphics.",
+    "Minecraft passed 300 million copies sold in 2023, making it the best-selling video game of all time.",
+    "PlayStation began as a Sony CD add-on for Nintendo's Super Nintendo. When that partnership fell apart, Sony built its own console instead.",
+    "Pokémon started as Red and Green in Japan in 1996. The US got Red and Blue two years later, in 1998."
+   ]
+  };
+  function funFactFor(offset,type){
+    if(type==="parks"){
+      return {label:triviaLabel(type)+" fun fact",text:coasterFor(offset).fact};
+    }
+    var bank=FUN_FACTS[type]||FUN_FACTS.all;
+    var typeIndex=0;
+    TRIVIA_TYPES.forEach(function(x,i){if(x.id===type)typeIndex=i});
+    var day=dayNumberFor(offset);
+    var idx=((day+typeIndex)%bank.length+bank.length)%bank.length;
+    return {label:triviaLabel(type)+" fun fact",text:bank[idx]};
+  }
   var instances=[];
   function setTriviaType(type){
     if(!TRIVIA_TYPES.some(function(x){return x.id===type}))type="all";
@@ -4682,7 +5367,8 @@ document.addEventListener("visibilitychange",function(){
         setupEl=q(".js-game-setup"),timerEl=q(".js-game-timer");
     if(!body||!runner)return;
     var course=courseFor(offset),coaster=coasterFor(offset);
-    var questions=questionsFor(offset,triviaType());
+    var runType=triviaType();
+    var questions=questionsFor(offset,runType);
     (function applyCourse(){
       var pathEl=q(".js-game-course-path");
       if(pathEl)pathEl.setAttribute("d",course.path);
@@ -4694,6 +5380,26 @@ document.addEventListener("visibilitychange",function(){
         q(".js-game-finish-flag").innerHTML='<path d="M'+p1.x+' '+p1.y+' V'+(p1.y-46)+'"/>';
         q(".js-game-finish-pennant").setAttribute("d",
           "M"+p1.x+" "+(p1.y-46)+" l30 9 -30 9 Z");
+        /* Connect the red course track into the blue coaster track:
+           from the course point nearest the coaster's start
+           (560,150) a red curve runs into that exact joint, so
+           the two tracks always meet, whatever shape today's
+           course is. */
+        var conn=q(".js-game-connector");
+        if(conn){
+          var best=null,bestD=Infinity;
+          for(var ci=0;ci<=240;ci++){
+            var cp=pathEl.getPointAtLength(len*ci/240);
+            var cdx=cp.x-560,cdy=cp.y-150,cdd=cdx*cdx+cdy*cdy;
+            if(cdd<bestD){bestD=cdd;best=cp}
+          }
+          var c1x=best.x+Math.max(10,(560-best.x)*0.55);
+          var c1y=best.y+(150-best.y)*0.55;
+          var c2x=560-Math.max(18,(560-best.x)*0.35);
+          conn.setAttribute("d","M"+best.x.toFixed(1)+" "+best.y.toFixed(1)
+            +" C"+c1x.toFixed(1)+" "+c1y.toFixed(1)
+            +" "+c2x.toFixed(1)+" 150 560 150");
+        }
       }catch(e){}
       q(".js-game-course-line").innerHTML=(practiceOnly?esc(dayName)+"’s course, <strong>inspired by "
         :"Today's course, <strong>inspired by ")
@@ -4742,6 +5448,11 @@ document.addEventListener("visibilitychange",function(){
         +'<div class="game-breakdown-row total"><span>Total</span>'
         +'<strong>'+score.total+' Matter points</strong></div></div>';
     }
+    function funFactHtml(type){
+      var f=funFactFor(offset,type);
+      return '<div class="game-fact"><strong>'+esc(f.label)+':</strong> '
+        +esc(f.text)+'</div>';
+    }
     function syncStats(){
       if(practiceOnly){
         pointsEl.textContent="Practice run";
@@ -4784,19 +5495,21 @@ document.addEventListener("visibilitychange",function(){
       var current=triviaType();
       var hint="";
       TRIVIA_TYPES.forEach(function(x){if(x.id===current)hint=x.hint});
-      setupEl.innerHTML='<p class="game-setup-label">Trivia type</p>'
-        +'<div class="game-types" role="group" aria-label="Trivia type for '
-        +esc(dayName)+'’s Daily Loop">'
+      setupEl.innerHTML='<p class="game-setup-label">Pick your topic</p>'
+        +'<div class="game-types" role="group" aria-label="Topic for '
+        +esc(dayName)+'’s Daily Loop questions and fun fact">'
         +TRIVIA_TYPES.map(function(x){
           return '<button type="button" class="game-type" data-trivia-type="'+x.id+'" aria-pressed="'
             +(x.id===current?"true":"false")+'">'+esc(x.label)+'</button>';
         }).join("")
         +'</div><p class="game-setup-hint">'+esc(hint)
+        +' The 3 questions and your end-of-run fun fact both follow this pick.'
         +' Your pick is saved on this device and matches Preferences.</p>';
       qa(".game-type").forEach(function(btn){
         btn.addEventListener("click",function(){
           setTriviaType(btn.getAttribute("data-trivia-type"));
-          statusEl.textContent="Trivia type: "+triviaLabel(triviaType())+".";
+          statusEl.textContent="Topic picked: "+triviaLabel(triviaType())
+            +". Your questions and fun fact will follow it.";
         });
       });
     }
@@ -4815,7 +5528,7 @@ document.addEventListener("visibilitychange",function(){
         +'<div class="past-game-head"><div>'
         +'<h3>Past game · <span class="js-past-date"></span></h3>'
         +'<p>Just for fun — this is practice, so no Matter points or streak. '
-        +'The questions follow your chosen trivia type.</p></div>'
+        +'Pick a topic on its card — its questions and fun fact follow your pick.</p></div>'
         +'<button type="button" class="btn ghost small js-past-another">Another past game</button>'
         +'</div><div class="js-past-mount"></div></div>';
     }
@@ -4850,14 +5563,17 @@ document.addEventListener("visibilitychange",function(){
       showTimer(0);
       body.innerHTML='<h3 class="game-q">'+esc(dayName)+'’s '+esc(triviaLabel(triviaType()))+' run'
         +(practiceOnly?' (practice)':'')+'</h3>'
-        +'<p class="game-feedback">Three questions, one course, one coaster. '
+        +'<p class="game-feedback">You picked <strong>'
+        +esc(triviaLabel(triviaType()))+'</strong>, so all three questions — '
+        +'and the fun fact at the end — follow that topic. '
+        +'Three questions, one course, one coaster. '
         +'The clock starts when you do and <strong>keeps running</strong> the whole way — '
         +'right answers move your runner up the course, a wrong answer leaves them '
         +'<strong>standing in exactly the same place</strong> while time ticks on. '
         +'Finish fast for the most Matter points. Get <strong>all three right</strong> '
         +'to earn the coaster; if the questions run out first, your runner '
         +'<strong>walks slowly to the end</strong> instead — no coaster ride, but you '
-        +'still get the fun facts and the points you earned.'
+        +'still get your '+esc(triviaLabel(triviaType()))+' fun fact and the points you earned.'
         +(practiceOnly?' This is an earlier day, so it’s <strong>practice</strong> — '
           +'your streak and today’s points aren’t touched.':'')
         +'</p>'
@@ -4988,15 +5704,15 @@ document.addEventListener("visibilitychange",function(){
              :'. The questions ran out before your runner reached the finish, '
                +'so they walked slowly to the end and didn\u2019t board <strong>'
                +esc(coaster.name)+'</strong> at '+esc(coaster.park)
-               +' this time. You still get the fun facts below and the points you earned. ')
+               +' this time. You still get your '+esc(triviaLabel(runType))
+               +' fun fact below and the points you earned. ')
         +(practiceOnly
           ?"Practice run on "+esc(dayName)+"’s loop, so those points are just for bragging — your streak and today’s score are untouched."
           :"That’s today’s one play done. New questions, course, and coaster tomorrow — "
             +"meanwhile, Past games deals you a random long-ago day to play for fun, "
             +"and earlier days below stay open as practice too.")
         +'</p>'+breakdownHtml(ms,correct,score)
-        +'<div class="game-fact"><strong>Fun fact:</strong> '+esc(course.fact)+'</div>'
-        +'<div class="game-fact"><strong>Coaster fact:</strong> '+esc(coaster.fact)+'</div>'
+        +funFactHtml(runType)
         +(practiceOnly
           ?'<div class="game-actions">'
             +'<button type="button" class="btn ghost small js-game-replay">Practice again</button></div>'
@@ -5034,7 +5750,8 @@ document.addEventListener("visibilitychange",function(){
       if(!practiceOnly&&state.lastPlayed===todayKey())return;
       practice=practiceOnly||!!asPractice;qi=0;correct=0;phase="running";
       finishToken++;
-      questions=questionsFor(offset,triviaType());
+      runType=triviaType();
+      questions=questionsFor(offset,runType);
       if(setupEl)setupEl.hidden=true;
       runner.style.opacity="1";
       runner.classList.remove("frozen");
@@ -5091,6 +5808,7 @@ document.addEventListener("visibilitychange",function(){
         +(wonToday?"Today’s loop is done":"You didn\u2019t win today\u2019s loop")
         +'</h3>'
         +'<p class="game-feedback">You scored <strong>'+correct+' of 3</strong> today'
+        +' on <strong>'+esc(triviaLabel(state.todayType||triviaType()))+'</strong> trivia'
         +(typeof state.todayTimeMs==="number"
           ?' in <strong>'+fmtTime(state.todayTimeMs)+'</strong>':'')
         +(typeof state.todayEarned==="number"
@@ -5101,14 +5819,15 @@ document.addEventListener("visibilitychange",function(){
             +'</strong> at '+esc(coaster.park)+'. '
           :'</strong>. The questions ran out, so your runner walked to the end '
             +'and didn\u2019t board <strong>'+esc(coaster.name)+'</strong> at '
-            +esc(coaster.park)+' \u2014 but the fun facts are still yours below. ')
+            +esc(coaster.park)+' \u2014 but your '
+            +esc(triviaLabel(state.todayType||triviaType()))
+            +' fun fact is still yours below. ')
         +'Today’s game is one play only, so '
         +'there’s no replay — new questions, course, and coaster tomorrow. '
         +'Meanwhile, Past games deals you a random long-ago day to play for fun, '
         +'and earlier days below stay open as practice too.</p>'
         +doneBreakdown
-        +'<div class="game-fact"><strong>Fun fact:</strong> '+esc(course.fact)+'</div>'
-        +'<div class="game-fact"><strong>Coaster fact:</strong> '+esc(coaster.fact)+'</div>'
+        +funFactHtml(state.todayType||triviaType())
         +pastGamesHtml();
       wirePastGames();
     }else{
@@ -5142,6 +5861,7 @@ document.addEventListener("visibilitychange",function(){
       +'<div class="game-scene" aria-hidden="true">'
       +'<svg class="track" viewBox="0 0 800 190" preserveAspectRatio="none" focusable="false">'
       +'<path class="js-game-course-path" d="M30 150 H560" stroke="var(--loop-red)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 10" fill="none"/>'
+      +'<path class="js-game-connector" d="M556 140 C558 146 542 150 560 150" stroke="var(--loop-red)" stroke-width="5" stroke-linecap="round" fill="none"/>'
       +'<circle class="js-game-start-dot" cx="30" cy="150" r="7" fill="var(--good)"/>'
       +'<g class="js-game-finish-flag" stroke="var(--faint)" stroke-width="3"><path d="M556 150 V104"/></g>'
       +'<path class="js-game-finish-pennant" d="M556 104 l30 9 -30 9 Z" fill="var(--title-matter)"/>'
@@ -5292,7 +6012,7 @@ document.addEventListener("visibilitychange",function(){
       status=$("#search-status"),resultsEl=$("#search-results");
   if(!row||!toggle||!input||!panel)return;
 
-  var TOPIC_PAGE={apple:"apple",matter:"smart-home",parks:"theme-parks",
+  var TOPIC_PAGE={tech:"tech",matter:"smart-home",parks:"theme-parks",
     deals:"deals",auto:"automations"};
   function stripHtml(s){return String(s).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim()}
   function clip(s,n){s=String(s||"");return s.length>n?s.slice(0,n-1).trim()+"…":s}
@@ -5306,6 +6026,10 @@ document.addEventListener("visibilitychange",function(){
       snippet:g.deck,keywords:g.topic+" guide "+stripHtml(g.body)+" "+g.take,openDetails:true});
   });
   LIB.forEach(function(x){
+    /* The Matter checker gets its own entry below, landing on the
+       checker itself in the Toolbox — indexing its library card too
+       would show the same result twice. */
+    if(x.title.indexOf("Matter checker")===0)return;
     INDEX.push({title:x.title,section:"Toolbox · "+(LIB_TYPE_LABEL[x.type]||x.kind),page:"automations",
       snippet:x.blurb,keywords:x.kind+" "+x.needs+" "+x.diff+" "+(x.gallery||"")+" "+(x.steps||[]).join(" "),resetLib:true});
   });
@@ -5333,27 +6057,30 @@ document.addEventListener("visibilitychange",function(){
   syncDealIndex(activeDeals(),LIVE_DEALS!==null);
   window.__mlDealsChanged=syncDealIndex;
   [
-    {title:"Matter checker: “Will it work in my house?”",section:"Smart Home · Tool",page:"smart-home",
+    {title:"Matter checker: “Will it work in my house?”",section:"Toolbox · Tool",page:"automations",
      snippet:"Type the exact product name to find out whether that model needs a Matter controller, a Thread border router, its own hub, or nothing new.",
      keywords:"matter checker controller thread border router hub compatibility buy aqara tapo nanoleaf hue schlage ring homekit zigbee z-wave product name",targetId:"matter-h"},
     {title:"Your topics in Preferences",section:"Preferences",page:"overview",
      snippet:"Change which topics appear in your Overview digest.",
      keywords:"topics digest picker build your digest interests customize preferences choose",openPrefs:true},
     {title:"About Us — About Me",section:"About Us",page:"overview",
-     snippet:"The student editor behind Matterloop: Apple, Matter/Thread, theme parks, automations, and deals.",
+     snippet:"The student editor behind Matterloop: tech, Matter/Thread, theme parks, automations, and deals.",
      keywords:"about us about me editor student matterloop name matter loop meaning",openAbout:"me"},
     {title:"Contact — submit a tip or question",section:"About Us · Contact",page:"overview",
      snippet:"Spotted a deal, stuck on a Matter setup, or have a park build to show off?",
      keywords:"contact tip question submit editor help about us",openAbout:"contact"},
+    {title:"All your news — See all",section:"News",page:"news",
+     snippet:"Every story from the topics you chose, together in one place.",
+     keywords:"news see all digest topics together latest stories all your news"},
     {title:"Daily Loop game",section:"Overview · Game",page:"overview",
      snippet:"Three daily trivia questions in your chosen type: right answers speed your runner, wrong answers leave them in place while the clock runs, all three right earns the finish coaster, and running out of questions means walking to the end without it.",
      keywords:"daily loop game trivia quiz runner coaster points streak play",targetId:"daily-loop-h"},
     {title:"Author\u2019s Guide for the Day",section:"Overview",page:"overview",
-     snippet:"One thing to be interested in today \u2014 the author\u2019s daily pick and one thing to try.",
-     keywords:"author guide today pick daily note interested"},
+     snippet:"The author\u2019s daily pick \u2014 when it isn\u2019t from today, scroll to the bottom of Overview and choose Yesterday to open it.",
+     keywords:"author guide yesterday pick daily note interested",targetId:"day-chooser-h"},
     {title:"Yesterday\u2019s edition and game",section:"Overview",page:"overview",
-     snippet:"The Dec. 15, 2026 edition sits at the top of Overview; yesterday\u2019s Daily Loop game opens as practice at the bottom.",
-     keywords:"yesterday archive earlier days previous edition history"}
+     snippet:"Scroll to the bottom of Overview and choose Yesterday to open the earlier edition: its news, Author\u2019s Guide, tools, and Daily Loop game.",
+     keywords:"yesterday archive earlier days previous edition history",targetId:"day-chooser-h"}
   ].forEach(function(x){INDEX.push(x)});
 
   var open=false,currentResults=[],hideTimer=null,animTimer=null;
@@ -5502,7 +6229,11 @@ document.addEventListener("visibilitychange",function(){
       return;
     }
     if(entry.openPrefs){$("#prefs-btn").click();return}
-    if(entry.resetLib){libFilter="All";libLimit=99;$("#lib-search").value="";renderLibFilters();renderLib()}
+    if(entry.resetLib){libFilter="All";libMode="newest";
+      /* The tool may be from an earlier day: open its day so the
+         card is there to land on. */
+      LIB.forEach(function(x){libGroupOpen[libISO(x)]=true;libGroupLimit[libISO(x)]=99});
+      renderLibFilters();renderLibModes();renderLib()}
     if(entry.resetTpt){tptFilter="All";tptLimit=99;renderTptFilters();renderTpt()}
     if(entry.resetDeals){dealFilter="All";dealLimit=99;renderDealFilters();renderDeals()}
     showPage(entry.page);
@@ -5531,17 +6262,31 @@ document.addEventListener("visibilitychange",function(){
   }
 })();
 
-/* ---------- Back to top: appears once you're deep in the feed ---------- */
+/* ---------- Back to top: appears once you're deep in the feed ----------
+   Same scroll pass marks the phone menu/search bars .is-stuck once
+   they reach their sticky spot, so their pills gain the frosted
+   fill that keeps labels readable over scrolling cards. */
 (function(){
   var btn=$("#back-top");if(!btn)return;
+  var nav=$("#main-nav");
+  var phone=window.matchMedia("(max-width:640px)");
   var ticking=false;
   function update(){
     ticking=false;
     btn.hidden=(window.scrollY||0)<=600;
+    if(nav){
+      var stuck=false;
+      if(phone.matches&&(window.scrollY||0)>0){
+        var top=parseFloat(window.getComputedStyle(nav).top)||0;
+        stuck=nav.getBoundingClientRect().top<=top+1;
+      }
+      nav.classList.toggle("is-stuck",stuck);
+    }
   }
   window.addEventListener("scroll",function(){
     if(!ticking){ticking=true;requestAnimationFrame(update)}
   },{passive:true});
+  window.addEventListener("resize",update);
   btn.addEventListener("click",function(){
     window.scrollTo({top:0,behavior:reduceMotionOn()?"auto":"smooth"});
   });
