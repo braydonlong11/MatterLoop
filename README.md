@@ -1,2 +1,5 @@
-# MatterLoop
-Matterloop - a student run publication. Loop in what matters.
+# Matterloop
+
+A student-run publication. Loop in what matters.
+
+Matterloop is an independent student publication, not affiliated with any company.
