@@ -38,10 +38,9 @@ document.documentElement.setAttribute("data-topics-chosen","true")}catch(e){}
   --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05);
   --nav-bg:#fffdf8;
   /* One control family for every floating pill — Local weather, About Us,
-     the light/dark toggle, the section menu, and Preferences/Search all
-     share this surface, border, radius, shadow, and label style.
-     About Us stays accent-filled and the toggle stays vertical, but both
-     clearly belong to the same system as the menu bars. */
+     the section menu, and Preferences/Search all share this surface,
+     border, radius, shadow, and label style. About Us stays accent-filled
+     but clearly belongs to the same system as the menu bars. */
   --control-bg:#e2e6ec; --control-bg-hover:#d3dae3;
   --control-radius:980px;
   --control-shadow:0 8px 24px rgba(4,32,38,.16),0 1px 4px rgba(4,32,38,.10);
@@ -56,7 +55,7 @@ document.documentElement.setAttribute("data-topics-chosen","true")}catch(e){}
   --topic-apple:#0055b3; --topic-matter:#16697d; --topic-parks:#b23a1d;
   --topic-auto:#4b3fb8; --topic-deals:#8a5a00;
 }
-/* Dark palette: system preference by default, explicit toggle choice wins */
+/* Dark palette: system preference by default, explicit Preferences choice wins */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){--header-bg:#161a2e;--bg:#161a2e;--surface:#20243a;--surface2:#2a2f47;--surface3:#363c56;--header-hairline:rgba(255,255,255,.16);
   --ink:#f4f1ea;--muted:#d8d3c8;--faint:#b3aea2;--line:#454c66;--hairline:rgba(255,255,255,.14);
@@ -146,8 +145,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
       burgundy automation squiggle crossing over the letters, and
       an orange dashed track loop on the right sweeping upward. The
       tagline sits immediately under the name, centered, as one title
-      lockup (no logo mark for now — a new one comes later); the vertical
-      sun/moon theme toggle floats at the right, spanning the title block.
+      lockup (no logo mark for now — a new one comes later). Appearance
+      (light/dark) lives in Preferences only, not in the header.
    3. The two floating menu bars below the nameplate.
    One solid background everywhere, header through footer: warm cream
    in light mode, deep navy in dark mode. No gradient, no grey body,
@@ -344,30 +343,6 @@ header.site{position:relative;overflow:hidden;overflow-x:clip;overflow-y:visible
      is capped in script so it stays clear of the burgundy line. */
   transform:translate(var(--tag-x,0px),var(--tag-y,0px)) rotate(var(--tag-r,0deg));
   transform-origin:50% 50%}
-/* Vertical light/dark toggle: sun up top, moon below, a thumb slides
-   between them; the pill spans the title block at the nameplate's right.
-   Same control material as the weather pill and menu bars, and its thumb
-   is the same selected pill as the menu's active tab. */
-.theme-btn{position:absolute;right:max(clamp(20px,3.5vw,48px),env(safe-area-inset-right,0px));
-  top:46%;transform:translateY(-50%);z-index:3;
-  width:56px;height:132px;border-radius:var(--control-radius);
-  border:1px solid var(--hairline);background:var(--control-bg);color:var(--muted);
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  padding:15px 0;box-shadow:var(--control-shadow);
-  transition:background .18s,color .18s}
-.theme-btn:hover{background:var(--control-bg-hover)}
-.theme-thumb{position:absolute;left:5px;right:5px;top:5px;height:calc(50% - 5px);
-  border-radius:var(--control-radius);
-  background:var(--nav-active-bg);
-  box-shadow:0 2px 8px rgba(7,51,61,.25),inset 0 1px 0 rgba(255,255,255,.25);
-  transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.theme-btn.is-dark .theme-thumb{transform:translateY(100%)}
-.theme-ico{position:relative;z-index:1;display:grid;place-items:center;width:30px;height:30px;
-  color:var(--muted);transition:color .3s}
-.theme-ico svg{width:18px;height:18px}
-.theme-ico.sun{color:var(--nav-active-ink)}
-.theme-btn.is-dark .theme-ico.sun{color:var(--muted)}
-.theme-btn.is-dark .theme-ico.moon{color:var(--nav-active-ink)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip:rect(0 0 0 0);white-space:nowrap;border:0}
 header.site :focus-visible{outline-color:var(--accent)}
@@ -389,12 +364,6 @@ header.site :focus-visible{outline-color:var(--accent)}
      narrow screens, so the squiggle clears the words entirely */
   .tagline-row{margin-top:-12px}
   .loop-line-red{transform:translate(var(--red-x),calc(var(--red-y) + 16px))}
-  /* Theme toggle becomes a horizontal pill under the tagline, so it never
-     crowds the title on a narrow screen */
-  .theme-btn{position:relative;right:auto;top:auto;transform:none;flex-direction:row;
-    width:108px;height:52px;margin-top:30px;padding:0 16px}
-  .theme-thumb{left:5px;right:auto;top:5px;bottom:5px;height:auto;width:calc(50% - 5px)}
-  .theme-btn.is-dark .theme-thumb{transform:translateX(100%)}
 }
 
 /* Hovering menu: a solid pill bar floating below the nameplate, then
@@ -409,8 +378,7 @@ nav.main{position:sticky;top:max(10px,env(safe-area-inset-top,0px));z-index:30;m
   box-shadow:var(--control-shadow);
   scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:12px}
 .nav-float::-webkit-scrollbar{display:none}
-/* Sliding active pill (positioned by script to sit behind the current tab);
-   the theme toggle's thumb is this same selected pill */
+/* Sliding active pill (positioned by script to sit behind the current tab) */
 .nav-indicator{position:absolute;left:0;top:7px;bottom:7px;width:0;border-radius:var(--control-radius);
   background:var(--nav-active-bg);opacity:0;pointer-events:none;
   box-shadow:0 2px 8px rgba(7,51,61,.25),inset 0 1px 0 rgba(255,255,255,.25);
@@ -827,6 +795,20 @@ details.steps ol{margin:8px 0;padding-left:24px;color:var(--muted)}
 details.steps li{margin:7px 0}
 .deal-price{font-weight:700;color:var(--ink)!important;margin-top:16px}
 .deal-card .btn{margin-top:14px}
+/* Live deal product photo (from the feed's image field): a fixed 4:3
+   tile so cards in a row line up and nothing jumps while photos load.
+   Feed photos are shot on white, so the tile stays white in both modes
+   and contain keeps the whole product visible, never cropped. The
+   height cap keeps the wider Apple-page cards from ballooning. */
+.deal-media{position:relative;display:block;aspect-ratio:4/3;max-height:260px;
+  margin-bottom:18px;border-radius:14px;overflow:hidden;background:#ffffff;
+  border:1px solid var(--hairline);text-decoration:none}
+.deal-media img{display:block;width:100%;height:100%;object-fit:contain}
+.deal-media-fallback{display:none;position:absolute;inset:0;place-items:center;
+  align-content:center;gap:8px;padding:20px;text-align:center;
+  background:var(--surface2);color:var(--muted);font-weight:600;font-size:.9375rem}
+.deal-media-fallback svg{width:34px;height:34px;color:var(--faint)}
+.deal-media.is-missing .deal-media-fallback{display:grid}
 .deal-card h3 a{color:inherit;text-decoration:none}
 .deal-card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
 .deal-card a.btn{display:inline-flex;align-items:center;text-decoration:none}
@@ -1076,12 +1058,6 @@ footer{margin-top:0;
     <div class="tagline-row">
       <p class="tagline">Loop in what matters.</p>
     </div>
-    <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
-      <span class="theme-thumb" aria-hidden="true"></span>
-      <span class="theme-ico sun" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
-      <span class="theme-ico moon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg></span>
-      <span class="sr-only" id="theme-label">Dark</span>
-    </button>
   </div>
 </header>
 
@@ -1574,7 +1550,7 @@ footer{margin-top:0;
 
     <div class="prefs-group">
       <h3>Appearance</h3>
-      <p class="hint">Stays in sync with the sun/moon toggle in the header.</p>
+      <p class="hint">System follows your device; Light and Dark stay put until you change them here.</p>
       <div class="segmented" role="radiogroup" aria-label="Appearance">
         <label><input type="radio" name="pref-appearance" value="system"><span>System</span></label>
         <label><input type="radio" name="pref-appearance" value="light"><span>Light</span></label>
@@ -1744,7 +1720,6 @@ function applyAppearance(){
     root.removeAttribute("data-theme");
     try{localStorage.removeItem("matterloop-theme")}catch(e){}
   }
-  if(window.__mlRenderTheme)window.__mlRenderTheme();
 }
 function applyTextSize(){
   if(PREFS.textSize==="large")document.documentElement.setAttribute("data-text-size","large");
@@ -2496,7 +2471,8 @@ $("#tpt-preview").innerHTML=TPT.slice(0,3).map(tptCard).join("");
    official site, which refreshes the feed automatically each day
    server-side; the client never scrapes third-party deal sites.
    Response shape: {updatedAt, source, deals:[{title, url, price,
-   retailer, category, publishedAt, expiresAt, source}]}.
+   retailer, category, publishedAt, expiresAt, source, image}]},
+   where image is the product photo URL shown on the card.
    All tech deals show, but only from known brands: the endpoint
    filters server-side to recognized brands and excludes generic
    chargers/cables/power strips, and the client re-checks that rule
@@ -2534,6 +2510,12 @@ function validDealUrl(v){
   var u=dealText(v);
   return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:"";
 }
+/* Product photo URL: a plain string in the feed, but tolerate an
+   object wrapper ({url}/{src}) so a feed tweak can't blank the cards. */
+function dealImageUrl(v){
+  if(v&&typeof v==="object")v=v.url||v.src||v.href||"";
+  return validDealUrl(v);
+}
 function fmtDealPrice(v){
   if(v&&typeof v==="object"){
     var amount=v.amount!==undefined?v.amount:v.value;
@@ -2555,6 +2537,7 @@ function normalizeDeal(raw,feedSource){
   if(!title||!url)return null;
   if(title.length>180)title=title.slice(0,177).trim()+"…";
   return{title:title,url:url,price:fmtDealPrice(raw.price),
+    image:dealImageUrl(raw.image||raw.imageUrl||raw.thumbnail),
     retailer:dealText(raw.retailer),category:canonicalDealCategory(raw.category),
     publishedAt:parseDealDate(raw.publishedAt),expiresAt:parseDealDate(raw.expiresAt),
     source:dealText(raw.source)||feedSource||""};
@@ -2629,6 +2612,20 @@ function sampleDealCard(x){
     +'<button type="button" class="btn ghost small deal-btn">Check current price</button>'
     +'<p class="caveat deal-note" aria-live="polite"></p></article>';
 }
+/* Product photo at the top of every live card, linking to the same
+   deal as the title and button. The tile keeps its 4:3 shape whether
+   the photo is still loading, missing, or failed (the error listener
+   below swaps in the fallback), so the grid never jumps. */
+function dealMediaHtml(x){
+  var fallback='<span class="deal-media-fallback" aria-hidden="true">'
+    +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5h7l10 10-7 7-10-10v-7Z"/><circle cx="8" cy="8" r="1.6"/></svg>'
+    +"<span>Product image unavailable</span></span>";
+  return '<a class="deal-media'+(x.image?"":" is-missing")+'" href="'+esc(x.url)
+    +'" target="_blank" rel="noopener noreferrer" aria-label="See deal: '+esc(x.title)+'">'
+    +(x.image?'<img class="deal-img" src="'+esc(x.image)+'" alt="'+esc(x.title)
+      +'" loading="lazy" decoding="async" referrerpolicy="no-referrer">':"")
+    +fallback+"</a>";
+}
 function liveDealCard(x){
   var now=Date.now(),meta=[];
   if(x.publishedAt)meta.push("Posted "+fmtDealDate(x.publishedAt));
@@ -2639,7 +2636,8 @@ function liveDealCard(x){
   var attribution=[];
   if(x.retailer)attribution.push("At "+x.retailer);
   if(x.source&&x.source.toLowerCase()!==x.retailer.toLowerCase())attribution.push("via "+x.source);
-  return '<article class="card deal-card"><p class="cat" style="color:var(--topic-deals)">'
+  return '<article class="card deal-card">'+dealMediaHtml(x)
+    +'<p class="cat" style="color:var(--topic-deals)">'
     +'<span class="dot" style="background:var(--topic-deals)"></span>'+esc(dealCategory(x))+"</p>"
     +'<h3><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+"</a></h3>"
     +(meta.length?'<p class="caveat" style="margin-top:0">'+esc(meta.join(" · "))+"</p>":"")
@@ -2748,6 +2746,18 @@ document.addEventListener("click",function(e){
     if(note)note.textContent="Sample slot: on the official site, today’s deals link straight to the retailer so you always see the live price there.";
   }
 });
+/* A product photo that fails to load swaps to the card's clean
+   fallback tile instead of leaving a broken-image icon. Capture
+   phase, since image error events don't bubble; registered before
+   the first fetch so no card can render ahead of it. */
+document.addEventListener("error",function(e){
+  var t=e.target;
+  if(t&&t.classList&&t.classList.contains("deal-img")){
+    var media=t.parentNode;
+    if(media&&media.classList)media.classList.add("is-missing");
+    if(t.parentNode)t.parentNode.removeChild(t);
+  }
+},true);
 renderAllDeals();
 fetchDeals();
 /* A tab left open across the daily refresh picks up the new feed. */
@@ -2755,34 +2765,6 @@ setInterval(fetchDeals,60*60*1000);
 document.addEventListener("visibilitychange",function(){
   if(!document.hidden&&Date.now()-dealsFeed.lastFetch>60*60*1000)fetchDeals();
 });
-
-/* ---------- Theme toggle: system by default, choice remembered ---------- */
-(function(){
-  var btn=$("#theme-btn"),label=$("#theme-label");
-  if(!btn)return;
-  var systemDark=window.matchMedia("(prefers-color-scheme: dark)");
-  function effective(){
-    if(PREFS.appearance==="dark"||PREFS.appearance==="light")return PREFS.appearance;
-    return systemDark.matches?"dark":"light";
-  }
-  function render(){
-    var dark=effective()==="dark";
-    btn.setAttribute("aria-pressed",dark?"true":"false");
-    btn.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
-    btn.title=dark?"Switch to light mode":"Switch to dark mode";
-    label.textContent=dark?"Light":"Dark";
-    btn.classList.toggle("is-dark",dark);
-  }
-  btn.addEventListener("click",function(){
-    PREFS.appearance=effective()==="dark"?"light":"dark";
-    savePrefs();applyAppearance();
-    if(window.__mlSyncPrefControls)window.__mlSyncPrefControls();
-    render();
-  });
-  if(systemDark.addEventListener)systemDark.addEventListener("change",render);
-  window.__mlRenderTheme=render;
-  render();
-})();
 
 /* ---------- Nameplate play: lines and letters react to proximity ----------
    The cursor's distance to each line's path (anchor polylines sampled
