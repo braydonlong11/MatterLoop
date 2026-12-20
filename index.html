@@ -1754,6 +1754,33 @@ html[data-reduce-motion="true"] .looping-car2{display:none}
 /* Under Looping, plainly: it is not loading — today's part is
    still to come. */
 .looping-note{color:var(--faint);font-weight:600;font-size:.9375rem;margin-top:6px}
+/* Weekend loop: Saturday and Sunday get one clear state instead of
+   three Looping sections. No new news, tools, or Author's Guide —
+   Friday's edition opens below for catch-up, deals stay live, and
+   the Daily Loop still plays. The looping car keeps running. */
+section[hidden]{display:none!important}
+.weekend-card{background:var(--surface);border:1px solid var(--hairline);
+  border-radius:24px;padding:36px;box-shadow:var(--shadow)}
+.weekend-eyebrow{color:var(--accent);font-weight:700;font-size:.9375rem}
+.weekend-card h2{font-size:clamp(2rem,5vw,3.25rem);font-weight:800;
+  letter-spacing:-.03em;margin-top:8px}
+.weekend-card .looping{margin-top:20px}
+.weekend-copy{color:var(--muted);margin-top:16px;max-width:44rem;
+  font-size:1.125rem;line-height:1.6}
+.weekend-copy strong{color:var(--ink)}
+.weekend-schedule{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;
+  padding:0;list-style:none}
+.weekend-schedule li{min-height:40px;display:inline-flex;align-items:center;
+  padding:8px 14px;border-radius:980px;background:var(--accent-tint);
+  color:var(--accent);font-weight:700;font-size:.9375rem}
+.weekend-schedule li.is-off{background:transparent;color:var(--faint);
+  border:1.5px dashed var(--line)}
+.weekend-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.weekend-feed-note{margin:4px 0 2px;font-size:1rem}
+@media(max-width:620px){
+  .weekend-card{padding:24px 20px}
+  .weekend-actions .btn{flex:1 1 auto}
+}
 [data-lib-body][hidden]{display:none}
 .page[data-page="overview"] .archive-day section{margin-top:0;padding-top:40px}
 .page[data-page="overview"] .archive-day>section:first-of-type{padding-top:2px}
@@ -2178,7 +2205,7 @@ button.deal-media{width:100%;padding:0;cursor:pointer;font:inherit;text-align:ce
 <div class="page" data-page="automations" style="--sec:var(--topic-auto)">
   <div class="page-head">
     <h2>Tools, Shortcuts &amp; automations</h2>
-    <p class="lede">New ones each day, and old ones never leave &mdash; pin the tools you use and they stay at the top, or browse the whole library A&ndash;Z or by topic.</p>
+    <p class="lede">New ones each weekday, and old ones never leave &mdash; pin the tools you use and they stay at the top, or browse the whole library A&ndash;Z or by topic.</p>
   </div>
   <section id="automations">
     <!-- Your tools shelf: pinned + recently used, filled by
@@ -2623,7 +2650,7 @@ button.deal-media{width:100%;padding:0;cursor:pointer;font:inherit;text-align:ce
 
 <footer><div class="wrap">
   <span><strong class="serif" style="color:var(--ink)">Matterloop</strong> — Loop in what matters. Deals refresh daily; prices can change, so confirm at the retailer.</span>
-  <span>Kept up to date every day</span>
+  <span>New editions Monday&ndash;Friday &middot; deals and Daily Loop every day</span>
   <span class="fine">Matterloop is an independent student publication, not affiliated with any company.</span>
 </div></footer>
 
@@ -2763,7 +2790,7 @@ button.deal-media{width:100%;padding:0;cursor:pointer;font:inherit;text-align:ce
         <span class="pill">Tech</span><span class="pill">Smart Home</span><span class="pill">Theme Parks</span><span class="pill">Automations</span><span class="pill">Deals</span>
       </div>
       <p>The name carries the idea: <strong style="color:var(--ink)">Matter</strong> — the smart-home standard, and stuff that matters — plus <strong style="color:var(--ink)">loop</strong>: coaster loops and automation loops. Matterloop is an independent student publication, not affiliated with any company.</p>
-      <p><strong style="color:var(--ink)">How Matterloop works:</strong> each edition picks the day&rsquo;s real stories, summarizes them in plain English, and links to the original reporting on every card.</p>
+      <p><strong style="color:var(--ink)">How Matterloop works:</strong> a new edition lands each weekday, Monday through Friday &mdash; the day&rsquo;s real stories, summarized in plain English, with links to the original reporting on every card. Weekends are off: no new news, tools, or Author&rsquo;s Guide on Saturday or Sunday, so Friday&rsquo;s edition stays up for catch-up while deals and the Daily Loop keep going.</p>
     </div>
 
     <div class="about-part" id="about-contact-part">
@@ -3953,27 +3980,66 @@ document.addEventListener("click",function(e){
   }
 });
 /* Edition dates drive everything — news, Author's Guide, game,
-   and tools alike. Stories dated today lead Overview's Today's
-   news and their section tabs; the latest earlier day waits in
-   the Yesterday panel at the bottom. In the specific tabs (Tech,
-   Smart Home, Theme Parks, Toolbox), yesterday and the day
-   before also show in full; only days older than that sit
-   behind a Show choice. If nothing is dated today, today just
-   says Looping, with a "coming soon" line under it so it never
-   reads as loading. Each new day stamps iso on its stories (and
-   updates EDITION_ISO) and the page re-sorts itself by the
-   reader's date. */
+   and tools alike. Editions publish Monday–Friday only: no news,
+   tools, or Author's Guide on Saturday or Sunday. On a weekend,
+   Overview shows the Weekend loop state instead of Looping
+   sections, Friday's edition opens below it for catch-up, and
+   only deals (live daily) and the Daily Loop (playable daily)
+   keep going. The archive chain skips weekend days entirely —
+   Monday's earlier edition is Friday, never an empty Saturday.
+   Stories dated today lead Overview's Today's news and their
+   section tabs; the latest earlier weekday waits in the panel
+   at the bottom. In the specific tabs (Tech, Smart Home, Theme
+   Parks, Toolbox), the latest editions show in full (today plus
+   the two weekday editions before it; Friday plus Thursday on a
+   weekend); only older days sit behind a Show choice. If nothing
+   is dated today on a weekday, today just says Looping, with a
+   "coming soon" line under it so it never reads as loading.
+   Editor: stamp every story, tool, and guide with a weekday iso
+   (and update EDITION_ISO) — anything stamped Saturday or
+   Sunday is treated as unpublished, so queue weekend-written
+   pieces for Monday. The page re-sorts itself by reader date. */
 var EDITION_ISO="2026-12-18";
 function isoOf(d){return d.iso||EDITION_ISO}
 function pad2(n){return (n<10?"0":"")+n}
 function todayISO(offset){var d=new Date();d.setDate(d.getDate()-(offset||0));
   return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
-/* Queued ahead is fine — showing ahead is not. Anything stamped
-   with a future iso (tomorrow's tool, guide, or story, written
-   the night before) stays hidden everywhere — Overview, tabs,
-   Toolbox, search, its own page — until the reader's date
-   reaches that day, then it appears on its own. */
-function isPublishedISO(iso){return iso<=todayISO()}
+function dateOfISO(iso){var q=String(iso).split("-");
+  return new Date(+q[0],+q[1]-1,+q[2])}
+function isoOfDate(d){return d.getFullYear()+"-"+pad2(d.getMonth()+1)
+  +"-"+pad2(d.getDate())}
+function isWeekendISO(iso){var day=dateOfISO(iso).getDay();
+  return day===0||day===6}
+function isWeekendToday(){return isWeekendISO(todayISO())}
+/* The next weekday after today — on a weekend, the Monday the
+   next edition lands. */
+function nextWeekdayISO(){var d=new Date();
+  do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6);
+  return isoOfDate(d)}
+/* The most recent weekday on or before today — Friday, on a
+   weekend; today itself on a weekday. */
+function latestWeekdayISO(){var d=new Date();
+  while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()-1);
+  return isoOfDate(d)}
+/* Edition dates that show in full in the section tabs: today and
+   the two weekday editions before it — or, on a weekend, Friday
+   and Thursday (there is no weekend edition to lead with). */
+function recentEditionISOs(){
+  var want=isWeekendToday()?2:3,out=[],d=new Date();
+  while(out.length<want){
+    if(d.getDay()!==0&&d.getDay()!==6)out.push(isoOfDate(d));
+    d.setDate(d.getDate()-1);
+  }
+  return out;
+}
+function isRecentEditionISO(iso){
+  return recentEditionISOs().indexOf(iso)>-1}
+/* Queued ahead is fine — showing ahead is not, and weekends
+   never publish: anything stamped with a future iso stays
+   hidden until its day, and anything stamped Saturday or
+   Sunday stays hidden for good (stamp it Monday instead). */
+function isPublishedISO(iso){
+  return iso<=todayISO()&&!isWeekendISO(iso)}
 function fmtISO(iso,opts){var q=iso.split("-");
   try{return new Date(+q[0],+q[1]-1,+q[2]).toLocaleDateString(undefined,opts)}catch(e){return iso}}
 function editionRelDays(){var q=EDITION_ISO.split("-");
@@ -4016,6 +4082,55 @@ function loopingLine(small){
    The only things that differ by day are the date words
    ("Today's" / "Yesterday's") and the content itself.
    ============================================================ */
+function dealsGameSectionsHTML(c){
+  return ''
+  /* Deals — live every day, weekends included */
+  +'<section'+(c.dealsSection?' id="'+c.dealsSection+'"':"")
+  +' aria-labelledby="'+c.dealsH+'" style="--sec:var(--topic-deals)">'
+  +'<div class="sec-head"><h2 id="'+c.dealsH+'">Deals worth a look</h2>'
+  +'<button class="btn ghost small see-all" type="button" data-goto="deals" aria-label="See all of today&rsquo;s deals">See all &rarr;</button></div>'
+  +'<p class="sec-sub deal-status" id="'+c.dealsStatus+'" style="margin-top:8px" aria-live="polite">'+c.dealsStatusText+'</p>'
+  +'<div class="grid c3" id="'+c.dealsGrid+'"></div></section>'
+  /* Daily Loop game — playable every day, weekends included */
+  +'<section id="'+c.gameSection+'" aria-labelledby="'+c.gameH+'" style="--sec:var(--coral)">'
+  +'<div class="sec-head"><h2 id="'+c.gameH+'">Daily Loop</h2></div>'
+  +'<p class="sec-sub">Pick your topic first &mdash; three questions and a fun fact to match. Right answers speed your runner up; get all three for the finish coaster.</p>'
+  +'<div class="archive-game" '+c.gameMount+'></div>'
+  +'<p class="caveat">'+c.gameCaveat+'</p></section>';
+}
+/* The weekend state: one clear card in place of the news, tools,
+   and Author's Guide sections — never three Looping lines
+   pretending an edition is on its way. Friday's edition is moved
+   directly under this card (see renderEditionShells), then deals
+   and the Daily Loop follow in their usual slots. */
+function weekendSectionsHTML(c){
+  var today=fmtISO(todayISO(),{weekday:"long",month:"long",day:"numeric"});
+  var monday=fmtISO(nextWeekdayISO(),{weekday:"long",month:"short",day:"numeric"});
+  var friday=fmtISO(latestWeekdayISO(),{weekday:"long",month:"short",day:"numeric"});
+  var days=["Mon","Tue","Wed","Thu","Fri"].map(function(d){
+      return "<li>"+d+"</li>"}).join("")
+    +'<li class="is-off">Sat &middot; off</li>'
+    +'<li class="is-off">Sun &middot; off</li>';
+  return '<section id="'+c.newsSection+'" aria-labelledby="'+c.newsH+'">'
+  +'<div class="weekend-card">'
+  +'<p class="weekend-eyebrow">'+esc(today)+' &middot; Weekend</p>'
+  +'<h2 id="'+c.newsH+'" tabindex="-1">Weekend loop &mdash; no news today</h2>'
+  +loopingLine(false)
+  +'<p class="weekend-copy">Matterloop publishes <strong>Monday through '
+  +'Friday</strong>. There&rsquo;s no new news, tools, or Author&rsquo;s Guide '
+  +'on Saturday or Sunday &mdash; the next edition lands <strong>'
+  +esc(monday)+'</strong>. Until then, <strong>'+esc(friday)
+  +'&rsquo;s edition</strong> is open right below for catch-up, deals stay '
+  +'live, and today&rsquo;s Daily Loop is still playable.</p>'
+  +'<ul class="weekend-schedule" aria-label="Publishing schedule: new editions Monday to Friday, weekends off">'
+  +days+"</ul>"
+  +'<div class="weekend-actions">'
+  +'<button class="btn" type="button" data-weekend-catchup>Catch up on Friday&rsquo;s edition</button>'
+  +'<button class="btn ghost" type="button" data-weekend-game>Play today&rsquo;s Daily Loop</button>'
+  +'<button class="btn ghost" type="button" data-goto="deals">See today&rsquo;s deals &rarr;</button>'
+  +"</div></div></section>"
+  +dealsGameSectionsHTML(c);
+}
 function editionSectionsHTML(c){
   return ''
   /* 1 · News */
@@ -4037,19 +4152,9 @@ function editionSectionsHTML(c){
   +'<div class="sec-head"><h2 id="'+c.guideH+'">Author&rsquo;s Guide</h2></div>'
   +'<div id="'+c.guideBody+'">'+loopingLine(false)
   +'<p class="looping-note">'+c.guideLoopingNote+'</p></div></section>'
-  /* 4 · Deals */
-  +'<section'+(c.dealsSection?' id="'+c.dealsSection+'"':"")
-  +' aria-labelledby="'+c.dealsH+'" style="--sec:var(--topic-deals)">'
-  +'<div class="sec-head"><h2 id="'+c.dealsH+'">Deals worth a look</h2>'
-  +'<button class="btn ghost small see-all" type="button" data-goto="deals" aria-label="See all of today&rsquo;s deals">See all &rarr;</button></div>'
-  +'<p class="sec-sub deal-status" id="'+c.dealsStatus+'" style="margin-top:8px" aria-live="polite">'+c.dealsStatusText+'</p>'
-  +'<div class="grid c3" id="'+c.dealsGrid+'"></div></section>'
-  /* 5 · Daily Loop game */
-  +'<section id="'+c.gameSection+'" aria-labelledby="'+c.gameH+'" style="--sec:var(--coral)">'
-  +'<div class="sec-head"><h2 id="'+c.gameH+'">Daily Loop</h2></div>'
-  +'<p class="sec-sub">Pick your topic first &mdash; three questions and a fun fact to match. Right answers speed your runner up; get all three for the finish coaster.</p>'
-  +'<div class="archive-game" '+c.gameMount+'></div>'
-  +'<p class="caveat">'+c.gameCaveat+'</p></section>';
+  /* 4 · Deals and 5 · Daily Loop — the daily pair, shared with
+     the weekend state so they can never drift apart */
+  +dealsGameSectionsHTML(c);
 }
 var EDITION_TODAY={newsSection:"today",newsH:"today-h",
   newsHeading:"Today&rsquo;s news",newsBody:"today-body",
@@ -4080,22 +4185,41 @@ var EDITION_ARCHIVE={newsSection:"digest",newsH:"digest-h",
   gameCaveat:"Practice run &mdash; no Matter points or streak. Today&rsquo;s game is the one that counts."};
 (function renderEditionShells(){
   var todayMount=$("#edition-today"),archiveMount=$("#edition-archive");
-  if(todayMount)todayMount.innerHTML=editionSectionsHTML(EDITION_TODAY);
+  var weekend=isWeekendToday();
+  if(weekend)document.documentElement.setAttribute("data-weekend","true");
+  if(todayMount)todayMount.innerHTML=weekend
+    ?weekendSectionsHTML(EDITION_TODAY)
+    :editionSectionsHTML(EDITION_TODAY);
   if(archiveMount)archiveMount.innerHTML=editionSectionsHTML(EDITION_ARCHIVE);
+  if(weekend&&todayMount){
+    /* Friday's edition sits directly under the weekend card —
+       prominent catch-up, not buried at the bottom — and its
+       deals/game sections hide, because today's live deals and
+       today's Daily Loop already follow below. */
+    var chooser=$("#day-chooser");
+    var dealsHead=$("#hl-deals-h");
+    if(chooser&&dealsHead&&dealsHead.closest)
+      todayMount.insertBefore(chooser,dealsHead.closest("section"));
+    ["#archive-deals","#archive-daily-loop"].forEach(function(sel){
+      var el=$(sel);if(el)el.hidden=true;
+    });
+  }
 })();
 /* The latest edition day before today — the day the Yesterday
    panel shows, in today's format. */
-/* An edition day is any day with content — news, tools, or an
-   Author's Guide. A day with a guide but no news or tools yet
-   (Dec. 19, 2026, whose Notification light-flash guide was
-   queued ahead) still gets its own archive day once it is
+/* An edition day is any weekday with content — news, tools, or
+   an Author's Guide. Weekend days never appear here, so the
+   chain goes Friday → Thursday → Wednesday with no empty
+   Saturday or Sunday in between. A weekday with a guide but no
+   news or tools yet still gets its own archive day once it is
    past, honestly saying no news was posted, instead of mixing
-   its guide into the previous news day. LIB is defined
-   further down, so it is guarded until it exists. */
+   its guide into the previous news day. LIB is defined further
+   down, so it is guarded until it exists. */
 function editionISOsBeforeToday(){
   var seen={},isos=[];
   function add(iso){
-    if(iso&&iso<todayISO()&&!seen[iso]){seen[iso]=true;isos.push(iso)}
+    if(iso&&iso<todayISO()&&!isWeekendISO(iso)&&!seen[iso]){
+      seen[iso]=true;isos.push(iso)}
   }
   DIGEST.forEach(function(d){add(isoOf(d))});
   AUTHOR_GUIDES.forEach(function(g){add(g.iso)});
@@ -4112,7 +4236,7 @@ function archiveEditionISO(){
    earlier entry fills the Yesterday panel. Adding today's guide
    is one new entry at the top of this list. */
 var AUTHOR_GUIDES=[
- {iso:"2026-12-19",dateLabel:"Dec. 19",
+ {iso:"2026-12-21",dateLabel:"Dec. 21",
   title:"Headphones on? Let your room light tap you on the shoulder",
   body:"Here’s the problem: headphones on, game going, phone face-down or on silent — and the one message that actually matters sits there unseen for an hour. Turning every notification back on isn’t the fix, because then everything buzzes and you stop paying attention to all of it. Today’s pick is smarter: a Shortcuts automation that watches for a keyword in a text and flashes your room light when it sees one. Your parents text “dinner” and the light blinks. A friend texts the word you agreed means “get on now” and it blinks a different color. Everything else stays quiet. That’s the whole trick — the light only flashes for messages you decided in advance are worth interrupting you, so when it does flash, you actually look. One honest limit before you build it: Shortcuts can watch texts and iMessages (and email has its own trigger), but it can’t watch every app’s notifications, so this is for messages, not Instagram or Discord pings. For most people that’s fine — the messages you can’t miss usually come as texts anyway. Pick your keyword like a password: something nobody sends by accident, not “hi” or “ok,” or your light will be flashing all night. And end the flash by putting the light back how it was, so the automation borrows your room for two seconds instead of redecorating it.",
   tryThis:"<strong>Try this today:</strong> it takes about five minutes in Shortcuts — a Message automation filtered to your keyword, set to run immediately, with Control Home flashing your light twice and then restoring it. Test it once with your headphones on and your phone face-down, exactly like the moment it’s built for. The full steps are in the notification light flash card in the Toolbox, including how to give different people different colors.",
@@ -4154,7 +4278,7 @@ function authorGuideActionHTML(g){
 function authorGuideCard(g){
   return '<article class="card author-guide-card" data-item-card="author-guide"'
     +' data-item-slug="'+esc(g.iso)+'">'
-    +'<p class="author-guide-meta"><span>'+esc(g.dateLabel)+'</span> &middot; Daily pick</p>'
+    +'<p class="author-guide-meta"><span>'+esc(g.dateLabel)+'</span> &middot; Weekday pick</p>'
     +'<h3><button type="button" class="item-open" data-item-open="author-guide"'
     +' data-item-slug="'+esc(g.iso)+'" aria-label="Open Author’s Guide: '
     +esc(g.title)+'">'+esc(g.title)+"</button></h3>"
@@ -4183,10 +4307,9 @@ function renderAuthorGuides(){
   }
   var archiveBody=$("#authors-guide-archive-body");
   if(archiveBody){
-    var earlier=null;
-    AUTHOR_GUIDES.forEach(function(g){
-      if(g.iso<todayISO()&&(!earlier||g.iso>earlier.iso))earlier=g;
-    });
+    /* The archive panel shows that edition day's own guide —
+       Friday's guide in Friday's catch-up, never a stray. */
+    var earlier=guideForISO(archiveEditionISO());
     archiveBody.innerHTML=earlier?authorGuideCard(earlier)
       :loopingLine(false)
         +'<p class="looping-note">That day\u2019s Author\u2019s Guide is coming soon.</p>';
@@ -4198,20 +4321,28 @@ function groupedFeed(items,cols){
   items.forEach(function(d){var k=isoOf(d);(byISO[k]=byISO[k]||[]).push(d)});
   var isos=Object.keys(byISO).sort().reverse();
   var html="";
-  if(isos.indexOf(todayISO())<0)
+  if(isWeekendToday())
+    html+='<p class="looping-note weekend-feed-note">Weekend &mdash; no new '
+      +'edition today. The latest edition is below; back '
+      +esc(fmtISO(nextWeekdayISO(),{weekday:"long"}))+'.</p>';
+  else if(isos.indexOf(todayISO())<0)
     html+='<div class="feed-group"><h3 class="feed-label">Today</h3>'
       +loopingLine(true)
       +'<p class="looping-note">Coming soon.</p></div>';
-  html+=isos.map(function(iso){
+  html+=isos.map(function(iso,idx){
     var grid=digestGrid(byISO[iso],cols==="c2"?2:3);
-    /* In a specific tab, yesterday and the day before show all
-       their news right away; only days before that hide behind
-       Show. (ISO dates compare correctly as strings.) */
-    if(iso>=todayISO(2))
+    var label=iso===todayISO()?"Today"
+      :(isWeekendToday()&&idx===0
+        ?"Latest edition \u00b7 "
+          +fmtISO(iso,{weekday:"long",month:"short",day:"numeric"})
+        :dayLabelFor(iso));
+    /* In a specific tab, the latest editions show all their news
+       right away; only older days hide behind Show. */
+    if(isRecentEditionISO(iso))
       return '<div class="feed-group"><h3 class="feed-label">'
-        +(iso===todayISO()?"Today":dayLabelFor(iso))+"</h3>"+grid+"</div>";
+        +label+"</h3>"+grid+"</div>";
     return '<div class="feed-group"><div class="feed-group-head">'
-      +'<h3 class="feed-label">'+dayLabelFor(iso)+"</h3>"
+      +'<h3 class="feed-label">'+label+"</h3>"
       +'<button type="button" class="btn ghost small" data-feed-toggle aria-expanded="false">Show</button></div>'
       +'<div data-feed-body hidden>'+grid+"</div></div>";
   }).join("");
@@ -4251,7 +4382,9 @@ function feedFoot(el,shownCount,total,onMore,endSub,endHead){
    smooth-scrolls all the way back up to today's news (the past
    days stay open below). Each archive day carries that day's
    playable Daily Loop as practice. */
-var archiveOpen={yesterday:false};
+/* On a weekend Friday's edition starts open under the weekend
+   card — catch-up is the point of the page that day. */
+var archiveOpen={yesterday:isWeekendToday()};
 var ARCHIVE_HEADING="Yesterday \u2014 Tuesday, Dec. 15";
 var DAY_OFFSET={today:0,yesterday:1};
 var DAY_LABEL={today:"Today",yesterday:"Yesterday"};
@@ -4279,7 +4412,8 @@ function renderArchiveDay(day){
   /* That day's Daily Loop, built once and kept (closing and
      reopening the day keeps the game where it was). */
   var mount=$('[data-archive-game="'+day+'"]');
-  if(mount&&!mount.getAttribute("data-game-ready")&&window.__mlInitArchiveGame){
+  if(mount&&!isWeekendToday()
+      &&!mount.getAttribute("data-game-ready")&&window.__mlInitArchiveGame){
     mount.setAttribute("data-game-ready","true");
     var aIso=archiveEditionISO();
     window.__mlInitArchiveGame(mount,
@@ -4305,7 +4439,9 @@ function setArchiveDay(day,open){
   syncDayUI();
   renderArchive();
   $("#archive-status").textContent=archiveOpen.yesterday
-    ?"Showing the earlier edition below the chooser: its news, tools, Author\u2019s Guide, deals, and the Daily Loop game. Today above is unchanged."
+    ?(isWeekendToday()
+      ?"Showing Friday\u2019s edition for weekend catch-up: its news, tools, and Author\u2019s Guide. Deals and today\u2019s Daily Loop are further down."
+      :"Showing the earlier edition below the chooser: its news, tools, Author\u2019s Guide, deals, and the Daily Loop game. Today above is unchanged.")
     :"Earlier edition closed. Showing today only.";
 }
 /* Press-by-press archive chain: at the bottom of an opened past
@@ -4328,7 +4464,8 @@ var archiveChainOpen={};
    scrolling back down returns to them as they were. */
 function scrollBackToToday(){
   var target=$("#today-h");
-  $("#archive-status").textContent="Back to today.";
+  $("#archive-status").textContent=isWeekendToday()
+    ?"Back to the weekend loop.":"Back to today.";
   if(target){
     target.focus({preventScroll:true});
     target.scrollIntoView({behavior:reduceMotionOn()?"auto":"smooth",
@@ -4492,6 +4629,25 @@ function setArchiveChainDay(iso,open){
 }
 document.addEventListener("click",function(e){
   if(!e.target.closest)return;
+  if(e.target.closest("[data-weekend-catchup]")){
+    if(!archiveOpen.yesterday)setArchiveDay("yesterday",true);
+    var ch=$("#day-chooser-h"),cs=$("#day-chooser");
+    if(ch){ch.setAttribute("tabindex","-1");
+      ch.focus({preventScroll:true});}
+    /* Scroll the section, not the heading, so its scroll-margin
+       clears the sticky phone menu */
+    if(cs)cs.scrollIntoView({behavior:reduceMotionOn()?"auto":"smooth",
+      block:"start"});
+    return;
+  }
+  if(e.target.closest("[data-weekend-game]")){
+    var gh=$("#daily-loop-h"),gs=$("#daily-loop");
+    if(gh){gh.setAttribute("tabindex","-1");
+      gh.focus({preventScroll:true});}
+    if(gs)gs.scrollIntoView({behavior:reduceMotionOn()?"auto":"smooth",
+      block:"start"});
+    return;
+  }
   var todayBtn=e.target.closest("[data-archive-today]");
   if(todayBtn){scrollBackToToday();return}
   var closeBtn=e.target.closest("[data-archive-chain-close]");
@@ -4524,14 +4680,22 @@ function renderNewsAll(){
   items.forEach(function(d){var k=isoOf(d);(byISO[k]=byISO[k]||[]).push(d)});
   var isos=Object.keys(byISO).sort().reverse();
   var html="";
-  if(items.length&&isos.indexOf(todayISO())<0)
+  if(items.length&&isWeekendToday())
+    html+='<p class="looping-note weekend-feed-note">Weekend &mdash; no new '
+      +'edition today. The latest edition is below; back '
+      +esc(fmtISO(nextWeekdayISO(),{weekday:"long"}))+'.</p>';
+  else if(items.length&&isos.indexOf(todayISO())<0)
     html+='<div class="feed-group"><h3 class="feed-label">Today</h3>'
       +loopingLine(false)
       +'<p class="looping-note">Today\u2019s news is coming soon.</p></div>';
-  html+=isos.map(function(iso){
+  html+=isos.map(function(iso,idx){
+    var label=iso===todayISO()?"Today"
+      :(isWeekendToday()&&idx===0
+        ?"Latest edition \u00b7 "
+          +fmtISO(iso,{weekday:"long",month:"short",day:"numeric"})
+        :dayLabelFor(iso));
     return '<div class="feed-group"><h3 class="feed-label">'
-      +(iso===todayISO()?"Today":dayLabelFor(iso))+"</h3>"
-      +digestGrid(byISO[iso],3)+"</div>";
+      +label+"</h3>"+digestGrid(byISO[iso],3)+"</div>";
   }).join("");
   if(activeTopics.deals)
     html+='<div class="overview-seeall"><p>Deals are live daily:</p>'
@@ -4651,16 +4815,33 @@ $$("[data-archive-close]").forEach(function(b){
 function applyEditionLayout(){
   var archiveISO=archiveEditionISO()||EDITION_ISO;
   var archiveDate=fmtISO(archiveISO,{weekday:"long",month:"short",day:"numeric"});
+  var archiveDay=fmtISO(archiveISO,{weekday:"long"});
   var isYesterday=archiveISO===todayISO(1);
+  var weekend=isWeekendToday();
+  /* Friday is the latest edition all weekend and again on Monday
+     morning — name it that way instead of pretending Saturday or
+     Sunday had an edition of their own. */
+  var fridayLatest=archiveDay==="Friday"
+    &&(weekend||fmtISO(todayISO(),{weekday:"long"})==="Monday");
   var chooser=$("#day-chooser"),chooserSub=chooser.querySelector(".day-chooser>p"),
       yBtn=$('[data-digest-day="yesterday"]');
-  $("#digest-h").textContent=isYesterday?"Yesterday\u2019s news":"News from "+archiveDate;
-  $("#day-chooser-h").textContent=isYesterday?"Yesterday":archiveDate;
-  chooserSub.textContent=archiveDate+" \u2014 the news, tools, Author\u2019s Guide, deals, and Daily Loop game. Open it only if you want it.";
-  yBtn.childNodes[0].textContent=isYesterday?"Yesterday":archiveDate;
+  $("#digest-h").textContent=fridayLatest?"Friday\u2019s news"
+    :isYesterday?"Yesterday\u2019s news":"News from "+archiveDate;
+  $("#day-chooser-h").textContent=weekend?"Weekend catch-up"
+    :fridayLatest?"Friday\u2019s edition"
+    :isYesterday?"Yesterday":archiveDate;
+  chooserSub.textContent=weekend
+    ?archiveDate+" \u2014 Friday\u2019s news, tools, and Author\u2019s Guide, open below for weekend catch-up. Deals and today\u2019s Daily Loop are further down."
+    :fridayLatest
+      ?archiveDate+" \u2014 the latest edition, from before the weekend: its news, tools, Author\u2019s Guide, deals, and Daily Loop game. Open it only if you want it."
+      :archiveDate+" \u2014 the news, tools, Author\u2019s Guide, deals, and Daily Loop game. Open it only if you want it.";
+  yBtn.childNodes[0].textContent=fridayLatest?"Friday"
+    :isYesterday?"Yesterday":archiveDate;
   yBtn.querySelector(".day-date").textContent=
     fmtISO(archiveISO,{weekday:"short",month:"short",day:"numeric"});
-  ARCHIVE_HEADING=(isYesterday?"Yesterday \u2014 ":"")+archiveDate;
+  ARCHIVE_HEADING=fridayLatest
+    ?"Friday\u2019s edition \u2014 "+archiveDate
+    :(isYesterday?"Yesterday \u2014 ":"")+archiveDate;
 }
 applyEditionLayout();
 renderAuthorGuides();
@@ -5597,19 +5778,30 @@ function renderLib(){
   var byISO={};
   published.forEach(function(x){var k=libISO(x);(byISO[k]=byISO[k]||[]).push(x)});
   var today=todayISO();
-  var html='<div class="feed-group"><h3 class="feed-label">Today</h3>'
-    +(byISO[today]
-      ?'<div class="grid c3">'+byISO[today].map(function(x){return libCard(x)}).join("")+"</div>"
-      :loopingLine(true)
-        +'<p class="looping-note">New tools are coming soon.</p>')
-    +"</div>";
+  /* Weekends add no new tools: no Today group, Friday leads as
+     the latest edition. Weekdays keep the Today group, Looping
+     until today's tools land. */
+  var html=isWeekendToday()
+    ?'<p class="looping-note weekend-feed-note">Weekend &mdash; no new tools '
+      +'today. Friday\u2019s are the latest; back '
+      +esc(fmtISO(nextWeekdayISO(),{weekday:"long"}))+'.</p>'
+    :'<div class="feed-group"><h3 class="feed-label">Today</h3>'
+      +(byISO[today]
+        ?'<div class="grid c3">'+byISO[today].map(function(x){return libCard(x)}).join("")+"</div>"
+        :loopingLine(true)
+          +'<p class="looping-note">New tools are coming soon.</p>')
+      +"</div>";
   html+=Object.keys(byISO).filter(function(iso){return iso!==today}).sort().reverse()
-    .map(function(iso){
+    .map(function(iso,idx){
       var items=byISO[iso];
-      /* Same rule as the section news feeds: yesterday and the
-         day before show everything right away; only older days
-         hide behind Show (and page in six at a time once open). */
-      var recent=iso>=todayISO(2);
+      /* Same rule as the section news feeds: the latest editions
+         show everything right away; only older days hide behind
+         Show (and page in six at a time once open). */
+      var recent=isRecentEditionISO(iso);
+      var label=isWeekendToday()&&idx===0
+        ?"Latest edition \u00b7 "
+          +fmtISO(iso,{weekday:"long",month:"short",day:"numeric"})
+        :dayLabelFor(iso);
       var limit=recent?items.length:(libGroupLimit[iso]||6);
       var open=recent||!!libGroupOpen[iso];
       var foot=limit<items.length
@@ -5617,9 +5809,9 @@ function renderLib(){
           +'<span class="feed-end-sub">Showing '+Math.min(limit,items.length)+" of "+items.length+"</span></div>"
         :(recent?"":'<div class="feed-foot"><p class="more-on-way">More on the way</p></div>');
       var head=recent
-        ?'<h3 class="feed-label">'+dayLabelFor(iso)+"</h3>"
+        ?'<h3 class="feed-label">'+label+"</h3>"
         :'<div class="feed-group-head">'
-          +'<h3 class="feed-label">'+dayLabelFor(iso)+"</h3>"
+          +'<h3 class="feed-label">'+label+"</h3>"
           +'<button type="button" class="btn ghost small" data-lib-toggle="'+iso
           +'" aria-expanded="'+open+'">'+(open?"Hide":"Show")+"</button></div>";
       return '<div class="feed-group">'+head
@@ -5656,9 +5848,10 @@ function renderEditionTools(iso,bodyEl,subEl){
     ?LIB.filter(function(x){return libISO(x)===iso}):[];
   if(items.length){
     var shownCount=Math.min(items.length,3);
+    var poss=(isToday?"Today":fmtISO(iso,{weekday:"long"}))+"\u2019s";
     subEl.textContent=shownCount===1
-      ?(isToday?"Today\u2019s":"That day\u2019s")+" new automation \u2014 one to try now."
-      :(isToday?"Today\u2019s":"That day\u2019s")+" new tools \u2014 "
+      ?poss+" new automation \u2014 one to try now."
+      :poss+" new tools \u2014 "
         +["","one","two","three"][shownCount]+" to try now.";
     subEl.hidden=false;
     bodyEl.innerHTML='<div class="grid c3">'
@@ -5673,9 +5866,7 @@ function renderEditionTools(iso,bodyEl,subEl){
 (function renderToolHighlights(){
   renderEditionTools(todayISO(),
     $("#tools-overview-body"),$("#tools-overview-sub"));
-  var earlierISOs=LIB.map(libISO).filter(function(iso){return iso<todayISO()})
-    .sort().reverse();
-  renderEditionTools(earlierISOs[0]||"",
+  renderEditionTools(archiveEditionISO(),
     $("#archive-tools-grid"),$("#archive-tools-sub"));
 })();
 
@@ -6290,7 +6481,7 @@ function buildItem(kind,slug){
       });
     return{title:x.title,nav:"overview",
       html:itemShellHTML({fallback:"overview",color:"var(--contact-bg)",
-        cat:"Author’s Guide · "+x.dateLabel+" · Daily pick",title:x.title,
+        cat:"Author’s Guide · "+x.dateLabel+" · Weekday pick",title:x.title,
         body:'<p class="why">'+esc(x.body)+"</p>"
           +(x.tryThis?'<p class="why">'+x.tryThis+"</p>":"")
           +authorGuideActionHTML(x),
@@ -8388,9 +8579,9 @@ if(initialParsed.page==="story"&&initialParsed.slug)
       openItem:{kind:"guide",slug:itemSlugify(g.title)}});
   });
   AUTHOR_GUIDES.forEach(function(g){
-    if(g.iso>todayISO())return; /* not published yet */
+    if(!isPublishedISO(g.iso))return; /* not published yet */
     INDEX.push({title:g.title,section:"Author’s Guide · "+g.dateLabel,page:"overview",
-      snippet:g.body,keywords:"author guide daily pick "+g.dateLabel,
+      snippet:g.body,keywords:"author guide weekday pick "+g.dateLabel,
       openItem:{kind:"author-guide",slug:g.iso}});
   });
   LIB.forEach(function(x){
@@ -8477,11 +8668,15 @@ if(initialParsed.page==="story"&&initialParsed.slug)
      snippet:"Three daily trivia questions in your chosen type: right answers speed your runner, wrong answers leave them in place while the clock runs, all three right earns the finish coaster, and running out of questions means walking to the end without it.",
      keywords:"daily loop game trivia quiz runner coaster points streak play",targetId:"daily-loop-h"},
     {title:"Author\u2019s Guide for the Day",section:"Overview",page:"overview",
-     snippet:"The author\u2019s daily pick for today, under Tools on Overview \u2014 Dec. 16: lost your phone on silent? Text it a keyword and Find Phone turns the sound back on. Yesterday\u2019s guide is at the bottom of Overview under Yesterday.",
-     keywords:"author guide today looping yesterday pick daily note interested lost phone silent find phone keyword",targetId:"authors-guide-today-h"},
+     snippet:"The author\u2019s weekday pick, under Tools on Overview Monday to Friday. Weekends are off \u2014 Friday\u2019s guide stays in the weekend catch-up on Overview.",
+     keywords:"author guide today looping yesterday pick weekday note weekend interested lost phone silent find phone keyword",
+     targetId:isWeekendToday()?"day-chooser-h":"authors-guide-today-h"},
+    {title:"Weekend loop \u2014 no news on weekends",section:"Overview",page:"overview",
+     snippet:"Matterloop publishes Monday to Friday. Saturday and Sunday have no new news, tools, or Author\u2019s Guide \u2014 Friday\u2019s edition stays open for catch-up, and deals and the Daily Loop keep going.",
+     keywords:"weekend saturday sunday no news schedule monday friday catch up publishing days off",targetId:"today-h"},
     {title:"Yesterday\u2019s edition and game",section:"Overview",page:"overview",
-     snippet:"Scroll to the bottom of Overview and choose Yesterday to open the earlier edition: its news, Author\u2019s Guide, tools, and Daily Loop game.",
-     keywords:"yesterday archive earlier days previous edition history",targetId:"day-chooser-h"}
+     snippet:"Scroll to the bottom of Overview and choose Yesterday to open the earlier edition: its news, Author\u2019s Guide, tools, and Daily Loop game. On weekends and Monday that earlier edition is Friday\u2019s.",
+     keywords:"yesterday archive earlier days previous edition history friday weekend catch up",targetId:"day-chooser-h"}
   ].forEach(function(x){INDEX.push(x)});
 
   var open=false,currentResults=[],hideTimer=null,animTimer=null;
