@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://matterloop.blcorp.workers.dev/sitemap.xml
